@@ -1,0 +1,93 @@
+import type { Book } from "@/data/books";
+import { cn } from "@/lib/utils";
+
+const themes = {
+  self: { bg: "var(--forest)", fg: "var(--ivory)", line: "var(--gold)" },
+  learning: { bg: "var(--ivory)", fg: "var(--forest)", line: "var(--gold)" },
+  major: { bg: "var(--sage)", fg: "var(--ivory)", line: "var(--ivory)" },
+  career: { bg: "var(--ink)", fg: "var(--ivory)", line: "var(--gold)" },
+} as const;
+
+function Symbol({ id, line }: { id: Book["id"]; line: string }) {
+  const p = { fill: "none", stroke: line, strokeWidth: 2, strokeLinecap: "round" as const };
+  switch (id) {
+    case "self":
+      return (
+        <g {...p}>
+          <ellipse cx="150" cy="150" rx="58" ry="74" />
+          <ellipse cx="150" cy="150" rx="46" ry="62" opacity="0.5" />
+          <path d="M150 210 V110 M150 175 C130 165 122 150 124 132 M150 160 C170 150 178 136 176 118 M150 140 C140 132 138 122 140 112" />
+          <circle cx="124" cy="130" r="5" fill={line} />
+          <circle cx="176" cy="116" r="5" fill={line} />
+          <circle cx="140" cy="110" r="4" fill={line} />
+        </g>
+      );
+    case "learning":
+      return (
+        <g {...p}>
+          <path d="M90 215 H130 V185 H160 V155 H190 V125 H215" />
+          <path d="M90 215 H215 M90 215 V100" opacity="0.4" />
+          <circle cx="215" cy="125" r="6" fill={line} />
+          <path d="M110 200 L200 110" strokeDasharray="3 6" opacity="0.7" />
+          <rect x="130" y="185" width="30" height="30" opacity="0.3" />
+          <rect x="160" y="155" width="30" height="60" opacity="0.3" />
+        </g>
+      );
+    case "major":
+      return (
+        <g {...p}>
+          <circle cx="150" cy="155" r="62" />
+          <circle cx="150" cy="155" r="50" opacity="0.4" />
+          <path d="M150 85 V100 M150 210 V225 M80 155 H95 M205 155 H220" />
+          <path d="M150 155 L172 112 L158 160 Z" fill={line} />
+          <path d="M150 155 L128 198 L142 150 Z" opacity="0.6" />
+          <path d="M60 240 C100 220 120 230 150 225 M240 240 C200 220 180 230 150 225" opacity="0.5" />
+        </g>
+      );
+    case "career":
+      return (
+        <g {...p}>
+          <path d="M60 140 H240" opacity="0.6" />
+          <circle cx="150" cy="140" r="26" opacity="0.8" />
+          <path d="M150 140 L95 235 M150 140 L205 235" />
+          <path d="M150 160 V172 M150 186 V202 M150 216 V235" strokeWidth="3" />
+          <path d="M96 110 C115 100 130 104 140 96 M160 96 C172 104 188 100 204 110" opacity="0.4" />
+        </g>
+      );
+  }
+}
+
+export function BookCover({ book, className }: { book: Book; className?: string }) {
+  const t = themes[book.id];
+  const words = book.title.split(":");
+  return (
+    <svg
+      viewBox="0 0 300 440"
+      role="img"
+      aria-label={`غلاف كتاب ${book.title}`}
+      className={cn("block h-auto w-full rounded-sm shadow-book", className)}
+    >
+      <rect width="300" height="440" fill={t.bg} />
+      <rect x="0" y="0" width="10" height="440" fill="black" opacity="0.12" />
+      <rect x="22" y="22" width="256" height="396" fill="none" stroke={t.line} strokeOpacity="0.55" />
+      <text x="150" y="58" textAnchor="middle" fill={t.line} fontFamily="Cairo" fontSize="12" fontWeight="700">
+        سلسلة الإرشاد · {book.number.toLocaleString("ar-EG")}
+      </text>
+      <Symbol id={book.id} line={t.line} />
+      <text x="150" y={words.length > 1 ? 300 : 312} textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={book.title.length > 18 ? 22 : 28} fontWeight="800">
+        {words[0]}
+      </text>
+      {words[1] && (
+        <text x="150" y="334" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize="18" fontWeight="600" opacity="0.85">
+          {words[1].trim()}
+        </text>
+      )}
+      <text x="150" y="362" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="IBM Plex Sans Arabic" fontSize="12" opacity="0.75">
+        {book.tagline}
+      </text>
+      {/* مساحة محجوزة لاسم المؤلف والناشر */}
+      <line x1="110" y1="392" x2="190" y2="392" stroke={t.line} strokeOpacity="0.5" />
+      <line x1="125" y1="402" x2="175" y2="402" stroke={t.line} strokeOpacity="0.3" />
+    </svg>
+  );
+}
