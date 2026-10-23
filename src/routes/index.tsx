@@ -403,10 +403,12 @@ function FinalCta() {
   );
 }
 
+type Errs = { contact?: string; book?: string; role?: string; consent?: string };
+
 const roles = ["طالب", "ولي أمر", "معلم أو مرشد", "خريج", "غير ذلك"];
 
 function InterestForm() {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Errs>({});
   const [done, setDone] = useState(false);
   const [consent, setConsent] = useState(false);
 
@@ -414,7 +416,7 @@ function InterestForm() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const contact = String(d.get("contact") || "").trim();
-    const errs: Record<string, string> = {};
+    const errs: Errs = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) errs.contact = "يرجى إدخال بريد إلكتروني صحيح.";
     if (!d.get("book")) errs.book = "يرجى اختيار كتاب.";
     if (!d.get("role")) errs.role = "يرجى اختيار صفتك.";
@@ -479,7 +481,7 @@ function InterestForm() {
   );
 }
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
+function Field({ id, label, error, children }: { id: string; label: string; error?: string | undefined; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
