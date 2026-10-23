@@ -128,7 +128,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr]">
         <div className="rise">
           <p className="eyebrow">سلسلة في الإرشاد النفسي والتعليمي والمهني</p>
-          <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl leading-[1.3] font-extrabold sm:text-5xl lg:text-6xl">
             افهم نفسك.
             <br />
             تعلّم بوعي.

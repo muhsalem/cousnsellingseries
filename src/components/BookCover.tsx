@@ -59,7 +59,10 @@ function Symbol({ id, line }: { id: Book["id"]; line: string }) {
 
 export function BookCover({ book, className }: { book: Book; className?: string }) {
   const t = themes[book.id];
-  const words = book.title.split(":");
+  const parts = book.title.split(":");
+  const ws = book.title.split(" ");
+  const words = parts.length > 1 ? parts : ws.length > 2 ? [ws.slice(0, 2).join(" "), ws.slice(2).join(" ")] : parts;
+  const colon = parts.length > 1;
   return (
     <svg
       viewBox="0 0 300 440"
@@ -74,11 +77,11 @@ export function BookCover({ book, className }: { book: Book; className?: string 
         سلسلة الإرشاد · {book.number.toLocaleString("ar-EG")}
       </text>
       <Symbol id={book.id} line={t.line} />
-      <text x="150" y={words.length > 1 ? 300 : 312} textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={book.title.length > 18 ? 22 : 28} fontWeight="800">
+      <text x="150" y={words.length > 1 ? 300 : 312} textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={words.length > 1 && !colon ? 26 : 28} fontWeight="800">
         {words[0]}
       </text>
       {words[1] && (
-        <text x="150" y="334" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize="18" fontWeight="600" opacity="0.85">
+        <text x="150" y="334" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={colon ? 18 : 26} fontWeight={colon ? 600 : 800} opacity={colon ? 0.85 : 1}>
           {words[1].trim()}
         </text>
       )}
