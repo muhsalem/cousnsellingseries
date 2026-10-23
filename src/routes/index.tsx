@@ -147,23 +147,16 @@ function Hero() {
             </Button>
           </div>
         </div>
-        <div className="relative mx-auto h-[360px] w-full max-w-md sm:h-[440px]" aria-hidden>
-          {books.map((b, i) => {
-            const pos = [
-              "right-[34%] top-0 z-40 w-[40%]",
-              "right-[8%] top-[12%] z-30 w-[34%] rotate-[4deg]",
-              "left-[8%] top-[12%] z-30 w-[34%] -rotate-[4deg]",
-              "right-[34%] top-[30%] z-20 w-[34%] opacity-0",
-            ][i];
-            return i === 3 ? null : (
-              <div key={b.id} className={`absolute ${pos} rise`} style={{ animationDelay: `${0.15 * i + 0.2}s` }}>
-                <BookCover book={b} />
-              </div>
-            );
-          })}
-          <div className="absolute bottom-0 right-[30%] z-50 w-[30%] rise" style={{ animationDelay: "0.7s" }}>
-            <BookCover book={books[3]} />
-          </div>
+        <div className="mx-auto flex w-full max-w-lg items-end justify-center" aria-hidden>
+          {books.map((b, i) => (
+            <div
+              key={b.id}
+              className={`rise -mx-3 w-1/4 ${["rotate-[-6deg] translate-y-4", "rotate-[-2deg]", "rotate-[2deg] -translate-y-3 z-10 w-[30%]", "rotate-[6deg] translate-y-2"][i]}`}
+              style={{ animationDelay: `${0.12 * i + 0.2}s` }}
+            >
+              <BookCover book={b} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
