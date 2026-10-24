@@ -6,6 +6,8 @@ const themes = {
   learning: { bg: "var(--ivory)", fg: "var(--forest)", line: "var(--gold)" },
   major: { bg: "var(--sage)", fg: "var(--ivory)", line: "var(--ivory)" },
   career: { bg: "var(--ink)", fg: "var(--ivory)", line: "var(--gold)" },
+  marriage: { bg: "var(--gold)", fg: "var(--ink)", line: "var(--ivory)" },
+  parenting: { bg: "var(--ivory)", fg: "var(--forest)", line: "var(--sage)" },
 } as const;
 
 function Symbol({ id, line }: { id: Book["id"]; line: string }) {
@@ -52,6 +54,29 @@ function Symbol({ id, line }: { id: Book["id"]; line: string }) {
           <path d="M150 140 L95 235 M150 140 L205 235" />
           <path d="M150 160 V172 M150 186 V202 M150 216 V235" strokeWidth="3" />
           <path d="M96 110 C115 100 130 104 140 96 M160 96 C172 104 188 100 204 110" opacity="0.4" />
+        </g>
+      );
+    case "marriage":
+      return (
+        <g {...p}>
+          <circle cx="122" cy="148" r="46" />
+          <circle cx="178" cy="148" r="46" opacity="0.65" />
+          <circle cx="150" cy="148" r="6" fill={line} stroke="none" />
+          <path d="M150 216 V234" />
+          <path d="M74 246 H226" opacity="0.4" />
+          <path d="M122 102 C134 92 150 92 158 98 M142 98 C150 92 166 92 178 102" opacity="0.4" />
+        </g>
+      );
+    case "parenting":
+      return (
+        <g {...p}>
+          <path d="M76 118 C110 84 190 84 224 118" opacity="0.6" />
+          <circle cx="116" cy="168" r="24" />
+          <path d="M116 192 V236 M116 206 L94 228 M116 206 L138 228" />
+          <circle cx="184" cy="196" r="15" opacity="0.8" />
+          <path d="M184 211 V238 M184 222 L170 234 M184 222 L198 234" />
+          <path d="M144 176 C158 182 166 188 170 194" strokeDasharray="3 5" opacity="0.5" />
+          <path d="M72 246 H228" opacity="0.4" />
         </g>
       );
   }
