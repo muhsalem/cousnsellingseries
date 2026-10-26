@@ -217,9 +217,9 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
             <article
               id={`book-${b.id}`}
               key={b.id}
-              className="grid items-center gap-10 rounded-xl border border-border bg-background p-6 shadow-soft md:grid-cols-[220px_1fr] md:p-10"
+              className={`grid items-center gap-10 rounded-xl border border-border bg-background p-6 shadow-soft md:p-10 ${i % 2 ? "md:grid-cols-[1fr_220px]" : "md:grid-cols-[220px_1fr]"}`}
             >
-              <div className={`mx-auto w-44 md:w-full ${i % 2 ? "md:order-2" : ""}`}>
+              <div className={`mx-auto w-44 md:w-full md:max-w-[220px] ${i % 2 ? "md:order-2" : ""}`}>
                 <BookCover book={b} />
               </div>
               <div>
