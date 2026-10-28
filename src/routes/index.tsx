@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 const TITLE = "سلسلة الإرشاد | افهم نفسك. تعلّم بوعي. اختر مستقبلك.";
 const DESC =
-  "سلسلة من ستة كتب في الإرشاد النفسي والتعليمي والمهني والأسري: اكتشاف الذات، علم التعلّم، اختيار التخصص الدراسي، اختيار المهنة، الإرشاد الزواجي، والإرشاد الوالدي.";
+  "سلسلة من سبعة كتب في الإرشاد النفسي والتعليمي والمهني والأسري: اكتشاف الذات، علم التعلّم، اختيار التخصص الدراسي، اختيار المهنة، الإرشاد الزواجي، الإرشاد الوالدي، والإرشاد الوجداني.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -136,34 +136,32 @@ function Hero() {
             <span className="text-gold">اختر مستقبلك.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-ivory/80">
-            ست محطات معرفية تساعدك على اكتشاف ذاتك، وفهم طريقة تعلّمك، واختيار تخصصك الدراسي، وبناء مسارك المهني، وبناء علاقة زوجية وتربية قائمة على الوعي.
+            سبع محطات معرفية تساعدك على اكتشاف ذاتك، وفهم طريقة تعلّمك، واختيار تخصصك الدراسي، وبناء مسارك المهني، وفهم مشاعرك، وبناء علاقة زوجية وتربية قائمة على الوعي.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="gold" size="lg">
-              <a href="#books">اكتشف الكتب الستة</a>
+              <a href="#books">اكتشف الكتب السبعة</a>
             </Button>
             <Button asChild variant="ivoryOutline" size="lg">
               <a href="#book-self">ابدأ رحلة اكتشاف الذات</a>
             </Button>
           </div>
         </div>
-        <div className="mx-auto flex w-full max-w-lg items-end justify-center" aria-hidden>
-          {books.map((b, i) => (
-            <div
-              key={b.id}
-              className={`rise -mx-2 w-[17%] ${[
-                "rotate-[-7deg] translate-y-3",
-                "rotate-[-4deg]",
-                "rotate-[-1.5deg] -translate-y-2 z-10",
-                "rotate-[1.5deg] -translate-y-2 z-10",
-                "rotate-[4deg]",
-                "rotate-[7deg] translate-y-3",
-              ][i]}`}
-              style={{ animationDelay: `${0.1 * i + 0.2}s` }}
-            >
-              <BookCover book={b} />
-            </div>
-          ))}
+        <div className="mx-auto flex w-full max-w-xl items-end justify-center" aria-hidden>
+          {books.map((b, i) => {
+            const off = i - (books.length - 1) / 2;
+            return (
+              <div
+                key={b.id}
+                className="rise -mx-1.5 w-[14%]"
+                style={{ animationDelay: `${0.1 * i + 0.2}s`, zIndex: 10 - Math.abs(off) }}
+              >
+                <div style={{ transform: `rotate(${off * 3}deg) translateY(${Math.abs(off) * 8 - 6}px)` }}>
+                  <BookCover book={b} />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -186,7 +184,7 @@ function About({ onOpen }: { onOpen: (b: Book) => void }) {
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead
           eyebrow="عن السلسلة"
-          title="رحلة واحدة، ست محطات للنمو"
+          title="رحلة واحدة، سبع محطات للنمو"
           text="لا تبدأ القرارات الدراسية والمهنية الجيدة من سؤال: ماذا أريد أن أعمل؟ بل تبدأ بأسئلة أعمق: من أنا؟ كيف أتعلم؟ ما الذي يناسبني؟ وكيف أختار الطريق الذي أستطيع تطوير نفسي من خلاله؟"
         />
         <ol className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -211,7 +209,7 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
   return (
     <section id="books" className="section bg-card">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="الكتب" title="ستة كتب، لكل منها سؤاله" />
+        <SectionHead eyebrow="الكتب" title="سبعة كتب، لكل منها سؤاله" />
         <div className="mt-16 space-y-10">
           {books.map((b, i) => (
             <article
@@ -253,7 +251,7 @@ function Journey() {
   return (
     <section className="section">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="خريطة الرحلة" title="مسار مقترح من ست خطوات" />
+        <SectionHead eyebrow="خريطة الرحلة" title="مسار مقترح من سبع خطوات" />
         <ol className="relative mt-16 grid gap-10 md:grid-cols-3">
           <div aria-hidden className="absolute right-[12%] left-[12%] top-6 hidden border-t border-dashed border-gold md:block" />
           {books.map((b) => (

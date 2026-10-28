@@ -8,6 +8,7 @@ const themes = {
   career: { bg: "var(--ink)", fg: "var(--ivory)", line: "var(--gold)" },
   marriage: { bg: "var(--gold)", fg: "var(--ink)", line: "var(--ivory)" },
   parenting: { bg: "var(--ivory)", fg: "var(--forest)", line: "var(--sage)" },
+  emotional: { bg: "var(--forest)", fg: "var(--ivory)", line: "var(--sage)" },
 } as const;
 
 function Symbol({ id, line }: { id: Book["id"]; line: string }) {
@@ -77,6 +78,16 @@ function Symbol({ id, line }: { id: Book["id"]; line: string }) {
           <path d="M184 211 V238 M184 222 L170 234 M184 222 L198 234" />
           <path d="M144 176 C158 182 166 188 170 194" strokeDasharray="3 5" opacity="0.5" />
           <path d="M72 246 H228" opacity="0.4" />
+        </g>
+      );
+    case "emotional":
+      return (
+        <g {...p}>
+          <path d="M150 178 C118 152 102 132 102 112 C102 93 117 81 135 81 C145 81 149 87 150 92 C151 87 155 81 165 81 C183 81 198 93 198 112 C198 132 182 152 150 178 Z" />
+          <path d="M118 116 C128 105 139 127 150 116 C161 105 172 127 182 116" opacity="0.6" />
+          <path d="M98 200 C122 188 178 188 202 200" opacity="0.6" />
+          <path d="M80 222 C114 206 186 206 220 222" opacity="0.45" />
+          <path d="M64 244 C106 224 194 224 236 244" opacity="0.3" />
         </g>
       );
   }
