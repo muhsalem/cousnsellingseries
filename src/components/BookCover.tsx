@@ -124,9 +124,10 @@ export function BookCover({ book, className }: { book: Book; className?: string 
       <text x="150" y="362" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="IBM Plex Sans Arabic" fontSize="12" opacity="0.75">
         {book.tagline}
       </text>
-      {/* مساحة محجوزة لاسم المؤلف والناشر */}
-      <line x1="110" y1="392" x2="190" y2="392" stroke={t.line} strokeOpacity="0.5" />
-      <line x1="125" y1="402" x2="175" y2="402" stroke={t.line} strokeOpacity="0.3" />
+      <line x1="125" y1="382" x2="175" y2="382" stroke={t.line} strokeOpacity="0.4" />
+      <text x="150" y="402" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize="13" fontWeight="700" opacity="0.9">
+        محمد سعيد سالم
+      </text>
     </svg>
   );
 }

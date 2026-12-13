@@ -1,0 +1,46 @@
+import { createServerFn } from "@tanstack/react-start";
+import { programById } from "@/data/programs";
+import { bookingSchema, interestSchema } from "./forms.schema";
+
+export type SubmitResult = { ok: true } | { ok: false; reason: "duplicate" | "failed" };
+
+export const submitInterest = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => interestSchema.parse(d))
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("interest_signups").insert({
+      name: data.name ?? null,
+      email: data.email.toLowerCase(),
+      book: data.topic,
+      attendee_role: data.role,
+    });
+    if (error) {
+      console.error("interest signup failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });
+
+export const submitBooking = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => bookingSchema.parse(d))
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    const program = programById(data.programId);
+    if (!program) return { ok: false, reason: "failed" };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // The cohort date comes from the program itself, never from the visitor.
+    const { error } = await supabaseAdmin.from("program_bookings").insert({
+      program_id: program.id,
+      cohort_start: program.cohortStart,
+      full_name: data.fullName,
+      email: data.email.toLowerCase(),
+      phone: data.phone ?? null,
+      attendee_role: data.role,
+      notes: data.notes ?? null,
+    });
+    if (error) {
+      if (error.code === "23505") return { ok: false, reason: "duplicate" };
+      console.error("booking failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });
