@@ -1,5 +1,11 @@
 # Roadmap
-- [ ] Guidance programs per book with booking for the next cohort (saved in Cloud)
-- [ ] Author section: محمد سعيد سالم، كاتب وخريج كلية التربية – جامعة القاهرة (and name on covers)
-- [ ] Interest form saves for real
+- [x] Multi-page institution site (home, services, library, academy, events, videos, about)
+- [x] Guidance programs per book with booking for the next cohort (saved in Cloud) — not yet tested in the browser
+- [x] Author section and name on covers
+- [x] Interest form saves for real — not yet tested in the browser
+- [ ] Browser check of all pages and of both forms (database was unreachable during the build)
+- [ ] Member accounts and membership levels
+- [ ] Counseling session booking and payments
+- [ ] Video library and live events
+- [ ] AI assistant, dashboards, English version
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
