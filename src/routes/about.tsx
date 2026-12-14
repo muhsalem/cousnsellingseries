@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { centers, EMERGENCY, ORG, phases, principles } from "@/data/site";
 
-const TITLE = "عن المؤسسة | مؤسسة الإرشاد";
-const DESC = "رؤية مؤسسة الإرشاد ومراكزها التسعة، والمؤلف محمد سعيد سالم، والميثاق الأخلاقي.";
+const TITLE = `عن المؤسسة | ${ORG.name}`;
+const DESC = `رؤية ${ORG.name} ومراكزها التسعة، والمؤلف ${ORG.author}، والميثاق الأخلاقي.`;
 
 export const Route = createFileRoute("/about")({
   head: () => ({

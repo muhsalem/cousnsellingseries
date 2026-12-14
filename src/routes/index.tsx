@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, BookOpen, CalendarDays, Compass } from "lucide-react";
 import { books, type Book, type BookId } from "@/data/books";
 import { programs } from "@/data/programs";
-import { boundaries, formatDateAr, pillars, services } from "@/data/site";
+import { ORG, boundaries, formatDateAr, pillars, services } from "@/data/site";
 import { BookCover } from "@/components/BookCover";
 import { BookDialog } from "@/components/site/BookDialog";
 import { SectionHead, StatusBadge } from "@/components/site/Section";
@@ -12,9 +12,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "مؤسسة الإرشاد | افهم نفسك. تعلّم بوعي. اختر مستقبلك." },
+      { title: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
       { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من سبعة كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
-      { property: "og:title", content: "مؤسسة الإرشاد | افهم نفسك. تعلّم بوعي. اختر مستقبلك." },
+      { property: "og:title", content: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
       { property: "og:description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من سبعة كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

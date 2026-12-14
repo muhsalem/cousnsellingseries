@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
-import { boundaries, services, sessionFormats } from "@/data/site";
+import { ORG, boundaries, services, sessionFormats } from "@/data/site";
 
-const TITLE = "الخدمات الإرشادية | مؤسسة الإرشاد";
+const TITLE = `الخدمات الإرشادية | ${ORG.name}`;
 const DESC = "عشرة مجالات إرشادية: نفسي، أسري، تربوي، أكاديمي، مهني وغيرها، مع فصل واضح بين الإرشاد والعلاج النفسي والطب النفسي.";
 
 export const Route = createFileRoute("/services")({

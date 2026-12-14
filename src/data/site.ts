@@ -1,6 +1,6 @@
 // Single source for the institution's name and structure; pages read from here.
 export const ORG = {
-  name: "مؤسسة الإرشاد",
+  name: "سوية",
   tagline: "للإرشاد النفسي والنمو الإنساني",
   author: "محمد سعيد سالم",
   authorBio: "كاتب، وخريج كلية التربية – جامعة القاهرة.",

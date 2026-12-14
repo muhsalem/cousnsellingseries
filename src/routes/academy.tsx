@@ -3,14 +3,14 @@ import { useState } from "react";
 import { CalendarDays, Check } from "lucide-react";
 import { books } from "@/data/books";
 import { PROGRAM_FORMAT, programs, type Program } from "@/data/programs";
-import { formatDateAr, practitionerPrograms } from "@/data/site";
+import { ORG, formatDateAr, practitionerPrograms } from "@/data/site";
 import { BookCover } from "@/components/BookCover";
 import { BookingDialog } from "@/components/site/BookingDialog";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 
-const TITLE = "الأكاديمية | مؤسسة الإرشاد";
+const TITLE = `الأكاديمية | ${ORG.name}`;
 const DESC = "برنامج إرشادي تطبيقي لكل كتاب من سلسلة الإرشاد، مع حجز مقعد في الدورة القادمة.";
 
 export const Route = createFileRoute("/academy")({

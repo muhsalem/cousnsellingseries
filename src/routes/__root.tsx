@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { ORG } from "@/data/site";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import appCss from "../styles.css?url";
@@ -80,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "مؤسسة الإرشاد للإرشاد النفسي والنمو الإنساني" },
+      { title: `${ORG.name} ${ORG.tagline}` },
       { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة، وأكاديمية." },
     ],
     links: [

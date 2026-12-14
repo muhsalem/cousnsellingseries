@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
-import { eventKinds } from "@/data/site";
+import { ORG, eventKinds } from "@/data/site";
 
-const TITLE = "الفعاليات المباشرة | مؤسسة الإرشاد";
+const TITLE = `الفعاليات المباشرة | ${ORG.name}`;
 const DESC = "محاضرات وندوات وورش عمل مباشرة مع تسجيل مسبق، قيد الإعداد.";
 
 export const Route = createFileRoute("/events")({

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
-import { videoKinds } from "@/data/site";
+import { ORG, videoKinds } from "@/data/site";
 
-const TITLE = "مركز الفيديو | مؤسسة الإرشاد";
+const TITLE = `مركز الفيديو | ${ORG.name}`;
 const DESC = "مكتبة فيديو تعليمية في الإرشاد وعلم النفس والتربية، قيد الإعداد.";
 
 export const Route = createFileRoute("/videos")({

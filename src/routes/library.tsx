@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Check, Lightbulb, Users } from "lucide-react";
 import { books, audiences, features, faqs, type Book, type BookId } from "@/data/books";
-import { shelves } from "@/data/site";
+import { ORG, shelves } from "@/data/site";
 import { BookCover } from "@/components/BookCover";
 import { BookDialog } from "@/components/site/BookDialog";
 import { InterestForm } from "@/components/site/InterestForm";
@@ -13,9 +13,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/library")({
   head: () => ({
     meta: [
-      { title: "المكتبة الرقمية | مؤسسة الإرشاد" },
+      { title: `المكتبة الرقمية | ${ORG.name}` },
       { name: "description", content: "سلسلة الإرشاد في سبعة كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني." },
-      { property: "og:title", content: "المكتبة الرقمية | مؤسسة الإرشاد" },
+      { property: "og:title", content: `المكتبة الرقمية | ${ORG.name}` },
       { property: "og:description", content: "سلسلة الإرشاد في سبعة كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
