@@ -400,3 +400,10 @@ export const standards = [
   "خدمات من هم دون الثامنة عشرة تتم بموافقة ولي الأمر ومشاركته.",
   "المراجع العلمية لكل مرحلة قيد الإعداد، وتُنشر مع اكتمال المراجعة.",
 ];
+
+export type Answer = "ok" | "attention" | "na";
+
+/** Goals to suggest: only for the statements the visitor marked as needing attention. */
+export function suggestedGoals(stage: Stage, answers: Record<number, Answer>): string[] {
+  return stage.reflection.filter((_, i) => answers[i] === "attention").map((r) => r.goal);
+}

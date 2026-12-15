@@ -10,6 +10,7 @@ export type Status = "available" | "preparing";
 
 export const nav = [
   { to: "/", label: "الرئيسية" },
+  { to: "/lifespan", label: "مراحل العمر" },
   { to: "/services", label: "الخدمات الإرشادية" },
   { to: "/library", label: "المكتبة" },
   { to: "/academy", label: "الأكاديمية" },
@@ -19,6 +20,7 @@ export const nav = [
 ] as const;
 
 export const pillars: { to: (typeof nav)[number]["to"]; title: string; text: string; status: Status }[] = [
+  { to: "/lifespan", title: "الإرشاد عبر مراحل العمر", text: "تسع مراحل من قبل الولادة إلى كبار السن، لكل منها صفحة بخصائصها واحتياجاتها وأداة تأمل.", status: "available" },
   { to: "/services", title: "الخدمات الإرشادية", text: "عشرة مجالات إرشادية: نفسي، أسري، تربوي، مهني، وغيرها، بحدود مهنية واضحة.", status: "preparing" },
   { to: "/library", title: "المكتبة الرقمية", text: "سلسلة الإرشاد في سبعة كتب، وتتبعها الأدلة والملخصات العلمية.", status: "available" },
   { to: "/academy", title: "الأكاديمية", text: "برنامج إرشادي تطبيقي لكل كتاب، مع حجز مقعد في الدورة القادمة.", status: "available" },

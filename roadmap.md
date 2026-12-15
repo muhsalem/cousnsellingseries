@@ -3,6 +3,9 @@
 - [x] Guidance programs per book with booking for the next cohort (saved in Cloud) — not yet tested in the browser
 - [x] Author section and name on covers
 - [x] Interest form saves for real — not yet tested in the browser
+- [x] Lifespan section: hub + a page per stage (9), reflection tool, preliminary session requests via the interest form
+- [ ] Session requests table with guardian consent for minors (blocked: hosted database paused, Cloud credits needed)
+- [ ] Scientific review and references for the lifespan stage texts
 - [ ] Browser check of all pages and of both forms (database was unreachable during the build)
 - [ ] Member accounts and membership levels
 - [ ] Counseling session booking and payments

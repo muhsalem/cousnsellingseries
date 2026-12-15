@@ -13,3 +13,5 @@
 - Institution name, nav and section lists live in `src/data/site.ts`; pages read from there, so a rename is one edit.
 - Shared header/footer render in `src/routes/__root.tsx`; each section is its own route file.
 - Public forms write through `src/lib/forms.functions.ts` (service-role insert, zod rules in `forms.schema.ts`); tables have no anon access.
+
+- Lifespan stages, their fourteen headings and reflection prompts live in `src/data/lifespan.ts`; `/lifespan/$stageId` renders any stage from it, so a new stage is data only.
