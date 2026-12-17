@@ -42,7 +42,7 @@ function About() {
           <p className="eyebrow">المؤلف</p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{ORG.author}</h2>
           <p className="mt-4 text-lg text-ivory/80">{ORG.authorBio}</p>
-          <p className="mt-2 text-ivory/70">مؤلف سلسلة الإرشاد بكتبها السبعة.</p>
+          <p className="mt-2 text-ivory/70">مؤلف سلسلة الإرشاد بكتبها الثمانية.</p>
         </div>
       </section>
       <section id="ethics" className="section">

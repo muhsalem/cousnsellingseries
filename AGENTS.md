@@ -14,4 +14,4 @@
 - Shared header/footer render in `src/routes/__root.tsx`; each section is its own route file.
 - Public forms write through `src/lib/forms.functions.ts` (service-role insert, zod rules in `forms.schema.ts`); tables have no anon access.
 
-- Lifespan stages, their fourteen headings and reflection prompts live in `src/data/lifespan.ts`; `/lifespan/$stageId` renders any stage from it, so a new stage is data only.
+- The lifespan title belongs in the shared book/program catalogs, not a standalone section; legacy lifespan URLs permanently redirect to the library to preserve published links.

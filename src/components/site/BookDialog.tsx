@@ -30,7 +30,7 @@ export function BookDialog({ book, onClose }: { book: Book | null; onClose: () =
                 <p className="mt-1 text-sm text-muted-foreground">{book.benefit}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   <Button asChild onClick={onClose}>
-                    <Link to="/academy" hash={`program-${book.id}`}>احجز برنامج الكتاب</Link>
+                    <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "استكشف برنامج الكتاب" : "احجز برنامج الكتاب"}</Link>
                   </Button>
                   <Button asChild variant="outline" onClick={onClose}>
                     <Link to="/library" hash="interest">سجّل اهتمامك بالكتاب</Link>

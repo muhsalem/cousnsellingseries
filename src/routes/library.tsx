@@ -14,9 +14,9 @@ export const Route = createFileRoute("/library")({
   head: () => ({
     meta: [
       { title: `المكتبة الرقمية | ${ORG.name}` },
-      { name: "description", content: "سلسلة الإرشاد في سبعة كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني." },
+      { name: "description", content: "سلسلة الإرشاد في ثمانية كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني والنمو الإنساني عبر مراحل العمر." },
       { property: "og:title", content: `المكتبة الرقمية | ${ORG.name}` },
-      { property: "og:description", content: "سلسلة الإرشاد في سبعة كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني." },
+      { property: "og:description", content: "سلسلة الإرشاد في ثمانية كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني والنمو الإنساني عبر مراحل العمر." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -32,8 +32,8 @@ function Library() {
     <>
       <PageHero
         eyebrow="المكتبة الرقمية"
-        title="سلسلة الإرشاد: سبعة كتب"
-        text="كتب تبني على بعضها في رحلة متدرجة: من فهم الذات إلى التعلّم واختيار التخصص والمهنة، ثم المشاعر والزواج والتربية."
+        title="سلسلة الإرشاد: ثمانية كتب"
+        text="كتب تبني على بعضها في رحلة متدرجة: من فهم الذات إلى التعلّم واختيار التخصص والمهنة، ثم المشاعر والزواج والتربية والنمو الإنساني عبر مراحل العمر."
       />
       <Books onOpen={setOpen} />
       <Journey />
@@ -79,7 +79,7 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
   return (
     <section id="books" className="section bg-card">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="الكتب" title="سبعة كتب، لكل منها سؤاله" />
+        <SectionHead eyebrow="الكتب" title="ثمانية كتب، لكل منها سؤاله" />
         <div className="mt-16 space-y-10">
           {books.map((b, i) => (
             <article
@@ -92,6 +92,7 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
               </div>
               <div>
                 <p className="eyebrow">الكتاب {b.number.toLocaleString("ar-EG")}</p>
+                {b.id === "lifespan" && <div className="mt-2"><StatusBadge status="preparing" /></div>}
                 <h3 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">{b.title}</h3>
                 <p className="mt-1 font-display text-lg text-sage">{b.tagline}</p>
                 <p className="mt-4 text-ink/85">{b.description}</p>
@@ -121,7 +122,7 @@ function Journey() {
   return (
     <section className="section">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="خريطة الرحلة" title="مسار مقترح من سبع خطوات" />
+        <SectionHead eyebrow="خريطة الرحلة" title="مسار مقترح من ثماني خطوات" />
         <ol className="relative mt-16 grid gap-10 md:grid-cols-3">
           <div aria-hidden className="absolute right-[12%] left-[12%] top-6 hidden border-t border-dashed border-gold md:block" />
           {books.map((b) => (

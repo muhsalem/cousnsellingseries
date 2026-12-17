@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CalendarDays, Check } from "lucide-react";
 import { books } from "@/data/books";
@@ -38,7 +38,7 @@ function Academy() {
       />
       <section className="section">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHead eyebrow="برامج الجمهور" title="سبعة برامج، سبع دورات قادمة" text={PROGRAM_FORMAT} />
+          <SectionHead eyebrow="برامج الجمهور" title="ثمانية برامج إرشادية" text={`البرامج ذات المواعيد المعلنة: ${PROGRAM_FORMAT}. برنامج مراحل العمر قيد الإعداد.`} />
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {programs.map((p) => {
               const book = books.find((b) => b.id === p.id);
@@ -49,18 +49,18 @@ function Academy() {
                   <div>
                     <h3 className="text-xl font-bold text-primary">{p.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{p.forWho}</p>
-                    <p className="mt-3 flex items-center gap-2 text-sm font-medium text-sage">
+                    {p.cohortStart ? <p className="mt-3 flex items-center gap-2 text-sm font-medium text-sage">
                       <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
                       الدورة القادمة: {formatDateAr(p.cohortStart)} · {p.weeks.toLocaleString("ar-EG")} أسابيع
-                    </p>
+                    </p> : <div className="mt-3"><StatusBadge status="preparing" /><p className="mt-2 text-sm text-muted-foreground">لم تُحدَّد مواعيد الدورة أو مدتها أو طريقة تقديمها بعد. الحجز غير مفتوح.</p></div>}
                     <ul className="mt-3 space-y-1 text-sm">
                       {book.topics.slice(0, 3).map((t) => (
                         <li key={t} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden />{t}</li>
                       ))}
                     </ul>
-                    <Button className="mt-5" onClick={() => setBooking(p)} aria-label={`احجز مقعدك في ${p.title}`}>
+                    {p.cohortStart ? <Button className="mt-5" onClick={() => setBooking(p)} aria-label={`احجز مقعدك في ${p.title}`}>
                       احجز مقعدك
-                    </Button>
+                    </Button> : <Button asChild className="mt-5" variant="outline"><Link to="/library" hash="book-lifespan">استكشف الكتاب المصاحب</Link></Button>}
                   </div>
                 </article>
               );

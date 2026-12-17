@@ -6,13 +6,17 @@ import { bookingSchema, interestSchema } from "@/lib/forms.schema";
 const booking = { programId: "self", fullName: "سارة أحمد", email: "sara@example.com", role: "طالب", consent: true };
 
 describe("guidance programs", () => {
-  it("offers one program per book with a next cohort date", () => {
+  it("offers one program per book without inventing a lifespan cohort date", () => {
     expect(programs.map((p) => p.id)).toEqual(books.map((b) => b.id));
-    for (const p of programs) expect(p.cohortStart).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const p of programs.filter((p) => p.id !== "lifespan")) expect(p.cohortStart).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(programs.find((p) => p.id === "lifespan")?.cohortStart).toBe("");
   });
 });
 
 describe("booking rules", () => {
+  it("does not accept a booking for the unscheduled lifespan program", () => {
+    expect(bookingSchema.safeParse({ ...booking, programId: "lifespan" }).success).toBe(false);
+  });
   it("accepts a complete booking, with phone and notes optional", () => {
     expect(bookingSchema.safeParse(booking).success).toBe(true);
   });

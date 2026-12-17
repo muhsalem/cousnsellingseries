@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import { audiences, books } from "@/data/books";
 
 describe("books data", () => {
-  it("holds seven books numbered 1 to 7 with unique ids", () => {
-    expect(books).toHaveLength(7);
-    expect(books.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(new Set(books.map((b) => b.id)).size).toBe(7);
+  it("holds eight books numbered 1 to 8 with unique ids", () => {
+    expect(books).toHaveLength(8);
+    expect(books.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(new Set(books.map((b) => b.id)).size).toBe(8);
+  });
+  it("lists the lifespan title as a book", () => {
+    expect(books.find((b) => b.id === "lifespan")?.title).toBe("الإرشاد والنمو الإنساني عبر مراحل العمر");
   });
 
   it("lists الإرشاد الوجداني as book 7", () => {

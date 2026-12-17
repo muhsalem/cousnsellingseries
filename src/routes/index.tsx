@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من سبعة كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:title", content: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { property: "og:description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من سبعة كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { property: "og:description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -90,11 +90,11 @@ function ServicesPreview() {
 }
 
 function Cohorts() {
-  const next = [...programs].sort((a, b) => a.cohortStart.localeCompare(b.cohortStart)).slice(0, 3);
+  const next = programs.filter((p) => !!p.cohortStart).sort((a, b) => a.cohortStart.localeCompare(b.cohortStart)).slice(0, 3);
   return (
     <section className="section">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="الأكاديمية" title="الدورات القادمة" text="لكل كتاب برنامج إرشادي تطبيقي من أربعة أسابيع." />
+        <SectionHead eyebrow="الأكاديمية" title="الدورات القادمة" text="دورات البرامج المتاحة للحجز؛ برنامج مراحل العمر ومواعيده قيد الإعداد." />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {next.map((p) => (
             <Link key={p.id} to="/academy" hash={`program-${p.id}`} className="rounded-xl border border-border bg-card p-7 shadow-soft transition-colors hover:border-gold">
@@ -105,7 +105,7 @@ function Cohorts() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Button asChild variant="outline"><Link to="/academy">كل البرامج السبعة</Link></Button>
+          <Button asChild variant="outline"><Link to="/academy">كل البرامج الثمانية</Link></Button>
         </div>
       </div>
     </section>
@@ -134,7 +134,7 @@ function Hero() {
             <span className="text-gold">اختر مستقبلك.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-ivory/80">
-            خدمات إرشادية، ومكتبة من سبعة كتب، وأكاديمية ببرامج تطبيقية؛ لتفهم ذاتك، وتتعلّم بفاعلية، وتختار تخصصك ومهنتك، وتبني علاقات أسرية قائمة على الوعي.
+            خدمات إرشادية، ومكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية؛ لتفهم ذاتك، وتتعلّم بفاعلية، وتختار تخصصك ومهنتك، وتبني علاقات أسرية قائمة على الوعي.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="gold" size="lg">
@@ -151,7 +151,7 @@ function Hero() {
             return (
               <div
                 key={b.id}
-                className="rise -mx-1.5 w-[14%]"
+                className="rise -mx-1.5 w-[12.5%]"
                 style={{ animationDelay: `${0.1 * i + 0.2}s`, zIndex: 10 - Math.abs(off) }}
               >
                 <div style={{ transform: `rotate(${off * 3}deg) translateY(${Math.abs(off) * 8 - 6}px)` }}>

@@ -9,11 +9,22 @@ const themes = {
   marriage: { bg: "var(--gold)", fg: "var(--ink)", line: "var(--ivory)" },
   parenting: { bg: "var(--ivory)", fg: "var(--forest)", line: "var(--sage)" },
   emotional: { bg: "var(--forest)", fg: "var(--ivory)", line: "var(--sage)" },
+  lifespan: { bg: "var(--sage)", fg: "var(--ivory)", line: "var(--gold)" },
 } as const;
 
 function Symbol({ id, line }: { id: Book["id"]; line: string }) {
   const p = { fill: "none", stroke: line, strokeWidth: 2, strokeLinecap: "round" as const };
   switch (id) {
+    case "lifespan":
+      return (
+        <g {...p}>
+          <path d="M65 225 C95 80 205 80 235 225" />
+          <path d="M80 240 H220" opacity="0.5" />
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            <circle key={i} cx={70 + i * 20} cy={220 - Math.sin(i * Math.PI / 8) * 90} r="5" fill={line} />
+          ))}
+        </g>
+      );
     case "self":
       return (
         <g {...p}>
@@ -97,7 +108,7 @@ export function BookCover({ book, className }: { book: Book; className?: string 
   const t = themes[book.id];
   const parts = book.title.split(":");
   const ws = book.title.split(" ");
-  const words = parts.length > 1 ? parts : ws.length > 2 ? [ws.slice(0, 2).join(" "), ws.slice(2).join(" ")] : parts;
+  const words = book.id === "lifespan" ? ["الإرشاد والنمو الإنساني", "عبر مراحل العمر"] : parts.length > 1 ? parts : ws.length > 2 ? [ws.slice(0, 2).join(" "), ws.slice(2).join(" ")] : parts;
   const colon = parts.length > 1;
   return (
     <svg
@@ -113,7 +124,7 @@ export function BookCover({ book, className }: { book: Book; className?: string 
         سلسلة الإرشاد · {book.number.toLocaleString("ar-EG")}
       </text>
       <Symbol id={book.id} line={t.line} />
-      <text x="150" y={words.length > 1 ? 300 : 312} textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={words.length > 1 && !colon ? 26 : 28} fontWeight="800">
+      <text x="150" y={words.length > 1 ? 300 : 312} textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize={book.id === "lifespan" ? 21 : words.length > 1 && !colon ? 26 : 28} fontWeight="800">
         {words[0]}
       </text>
       {words[1] && (

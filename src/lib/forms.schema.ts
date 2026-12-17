@@ -22,7 +22,7 @@ export const interestSchema = z.object({
 });
 
 export const bookingSchema = z.object({
-  programId: z.string().refine((id) => programs.some((p) => p.id === id), "البرنامج غير معروف."),
+  programId: z.string().refine((id) => programs.some((p) => p.id === id && !!p.cohortStart), "البرنامج غير متاح للحجز الآن."),
   fullName: z.string().trim().min(2, "يرجى كتابة الاسم.").max(100),
   email,
   phone: z
