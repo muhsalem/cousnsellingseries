@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Check, Lightbulb, Users } from "lucide-react";
 import { books, audiences, features, faqs, type Book, type BookId } from "@/data/books";
@@ -96,6 +96,11 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
                 <h3 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">{b.title}</h3>
                 <p className="mt-1 font-display text-lg text-sage">{b.tagline}</p>
                 <p className="mt-4 text-ink/85">{b.description}</p>
+                {b.id === "lifespan" && (
+                  <p className="mt-4 rounded-lg bg-secondary p-4 text-sm text-secondary-foreground">
+                    «{b.title}» كتاب في المكتبة وبرنامج إرشادي في الأكاديمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                  </p>
+                )}
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {b.topics.slice(0, 4).map((t) => (
                     <li key={t} className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">{t}</li>
@@ -106,9 +111,16 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
                   <strong className="text-primary">الفائدة: </strong>
                   {b.benefit}
                 </p>
-                <Button className="mt-6" variant="outline" onClick={() => onOpen(b)}>
+                <div className="mt-6 flex flex-wrap gap-3">
+                <Button variant="outline" onClick={() => onOpen(b)}>
                   تفاصيل الكتاب <ArrowLeft />
                 </Button>
+                {b.id === "lifespan" && (
+                  <Button asChild>
+                    <Link to="/academy" hash={`program-${b.id}`}>انتقل إلى البرنامج في الأكاديمية <ArrowLeft aria-hidden /></Link>
+                  </Button>
+                )}
+                </div>
               </div>
             </article>
           ))}

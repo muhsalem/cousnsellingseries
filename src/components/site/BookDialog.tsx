@@ -20,6 +20,11 @@ export function BookDialog({ book, onClose }: { book: Book | null; onClose: () =
               <div className="mx-auto w-32 sm:w-full"><BookCover book={book} /></div>
               <div>
                 <p>{book.description}</p>
+                {book.id === "lifespan" && (
+                  <p className="mt-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">
+                    «{book.title}» كتاب في المكتبة وبرنامج إرشادي في الأكاديمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                  </p>
+                )}
                 <h4 className="mt-5 font-bold text-primary">المحاور</h4>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {book.topics.map((t) => (
@@ -30,7 +35,7 @@ export function BookDialog({ book, onClose }: { book: Book | null; onClose: () =
                 <p className="mt-1 text-sm text-muted-foreground">{book.benefit}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   <Button asChild onClick={onClose}>
-                    <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "استكشف برنامج الكتاب" : "احجز برنامج الكتاب"}</Link>
+                    <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "انتقل إلى البرنامج في الأكاديمية" : "احجز برنامج الكتاب"}</Link>
                   </Button>
                   <Button asChild variant="outline" onClick={onClose}>
                     <Link to="/library" hash="interest">سجّل اهتمامك بالكتاب</Link>

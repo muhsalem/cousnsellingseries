@@ -48,6 +48,11 @@ function Academy() {
                   <div><BookCover book={book} /></div>
                   <div>
                     <h3 className="text-xl font-bold text-primary">{p.title}</h3>
+                    {p.id === "lifespan" && (
+                      <p className="mt-3 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">
+                        «{p.title}» برنامج إرشادي في الأكاديمية وكتاب في المكتبة يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                      </p>
+                    )}
                     <p className="mt-1 text-sm text-muted-foreground">{p.forWho}</p>
                     {p.cohortStart ? <p className="mt-3 flex items-center gap-2 text-sm font-medium text-sage">
                       <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
@@ -60,7 +65,7 @@ function Academy() {
                     </ul>
                     {p.cohortStart ? <Button className="mt-5" onClick={() => setBooking(p)} aria-label={`احجز مقعدك في ${p.title}`}>
                       احجز مقعدك
-                    </Button> : <Button asChild className="mt-5" variant="outline"><Link to="/library" hash="book-lifespan">استكشف الكتاب المصاحب</Link></Button>}
+                    </Button> : <Button asChild className="mt-5" variant="outline"><Link to="/library" hash={`book-${p.id}`}>انتقل إلى الكتاب في المكتبة</Link></Button>}
                   </div>
                 </article>
               );
