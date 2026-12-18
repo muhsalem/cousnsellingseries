@@ -4,6 +4,8 @@
 - [x] Author section and name on covers
 - [x] Interest form saves for real — not yet tested in the browser
 - [x] Replace standalone lifespan section and nine stage pages with book 8 in the library and its program in the academy; legacy links redirect to the library
+- [x] Present the site as «مركز سوية للإرشاد النفسي» with a Partnerships & Accreditations page
+- [ ] Real partner names, licence details and IACS status — waiting on the owner; shown as target/preparing
 - [ ] Lifespan program schedule and format — waiting on the owner; show as preparing without booking
 - [ ] Session requests table with guardian consent for minors (blocked: hosted database paused, Cloud credits needed)
 - [ ] Scientific review and references for the lifespan book — waiting on the author

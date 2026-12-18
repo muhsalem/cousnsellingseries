@@ -14,7 +14,7 @@ export function SiteHeader() {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-gold">
             <Sprout className="h-4 w-4" aria-hidden />
           </span>
-          {ORG.name}
+          {ORG.shortName}
         </Link>
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm xl:flex">
           {nav.map((n) => (
@@ -40,7 +40,7 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" dir="rtl" className="bg-background">
-              <SheetTitle className="font-display text-primary">{ORG.name}</SheetTitle>
+              <SheetTitle className="font-display text-primary">{ORG.shortName}</SheetTitle>
               <nav aria-label="قائمة الهاتف" className="mt-8 flex flex-col gap-1">
                 {nav.map((n) => (
                   <Link

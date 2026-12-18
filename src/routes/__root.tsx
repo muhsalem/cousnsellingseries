@@ -81,8 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${ORG.name} ${ORG.tagline}` },
-      { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة، وأكاديمية." },
+      { title: ORG.fullName },
+      { name: "description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة، وأكاديمية." },
     ],
     links: [
       {

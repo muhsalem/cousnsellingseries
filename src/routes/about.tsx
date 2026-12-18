@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { centers, EMERGENCY, ORG, phases, principles } from "@/data/site";
 
-const TITLE = `عن المؤسسة | ${ORG.name}`;
-const DESC = `رؤية ${ORG.name} ومراكزها التسعة، والمؤلف ${ORG.author}، والميثاق الأخلاقي.`;
+const TITLE = `عن المركز | ${ORG.name}`;
+const DESC = `رؤية ${ORG.fullName} ووحداته التسع، والمؤلف ${ORG.author}، والميثاق الأخلاقي.`;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -22,10 +22,10 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="عن المؤسسة" title="علم، وإنسانية، وأخلاق" text="مؤسسة للإرشاد النفسي والتربوي والمهني والأسري، تساعد الإنسان على فهم ذاته، وتحسين تعلّمه وعلاقاته، واختيار مساره." />
+      <PageHero eyebrow="عن المركز" title="علم، وإنسانية، وأخلاق" text="مركز للإرشاد النفسي والتربوي والمهني والأسري، يساعد الإنسان على فهم ذاته، وتحسين تعلّمه وعلاقاته، واختيار مساره." />
       <section className="section">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHead eyebrow="الهيكل المؤسسي" title="تسعة مراكز" />
+          <SectionHead eyebrow="هيكل المركز" title="تسع وحدات" />
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {centers.map((c, i) => (
               <li key={c.title} className="rounded-xl bg-card p-6 shadow-soft">
@@ -61,7 +61,7 @@ function About() {
       </section>
       <section className="section bg-card">
         <div className="mx-auto max-w-3xl px-5">
-          <SectionHead eyebrow="خطة البناء" title="نبني المؤسسة على مراحل" />
+          <SectionHead eyebrow="خطة البناء" title="نبني المركز على مراحل" />
           <ol className="mt-10 space-y-3">
             {phases.map((p) => (
               <li key={p.title} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-lg border border-border bg-background p-4">

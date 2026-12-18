@@ -12,10 +12,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { name: "description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
-      { property: "og:title", content: `${ORG.name} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { property: "og:description", content: "مؤسسة للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { title: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
+      { name: "description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { property: "og:title", content: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
+      { property: "og:description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -44,7 +44,7 @@ function Pillars() {
   return (
     <section className="section">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="أقسام المؤسسة" title="وجهة واحدة للتعلّم والإرشاد والنمو" text="نبني المؤسسة على مراحل؛ ما هو متاح الآن موضّح، وما هو قيد الإعداد يمكنك تسجيل اهتمامك به." />
+        <SectionHead eyebrow="أقسام المركز" title="وجهة واحدة للتعلّم والإرشاد والنمو" text="نبني المركز على مراحل؛ ما هو متاح الآن موضّح، وما هو قيد الإعداد يمكنك تسجيل اهتمامك به." />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {pillars.map((p) => (
             <Link key={p.to} to={p.to} className="group rounded-xl border border-border bg-card p-7 shadow-soft transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-ring">
@@ -125,7 +125,7 @@ function Hero() {
       </svg>
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr]">
         <div className="rise">
-          <p className="eyebrow">مؤسسة للإرشاد النفسي والتربوي والمهني والأسري</p>
+          <p className="eyebrow">{ORG.fullName}</p>
           <h1 className="mt-5 text-4xl leading-[1.3] font-extrabold sm:text-5xl lg:text-6xl">
             افهم نفسك.
             <br />

@@ -3,7 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
-import { nav, pillars } from "@/data/site";
+import { accreditations, nav, pillars } from "@/data/site";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -11,6 +11,11 @@ describe("App routing", () => {
   it("removes the standalone lifespan section from navigation and section cards", () => {
     expect(nav.map((item) => item.to)).not.toContain("/lifespan");
     expect(pillars.map((item) => item.to)).not.toContain("/lifespan");
+  });
+  it("lists IACS as a target accreditation and claims no granted accreditation", () => {
+    expect(nav.map((item) => item.to)).toContain("/partners");
+    expect(accreditations.find((a) => a.id === "iacs")?.status).toBe("target");
+    expect(accreditations.filter((a) => a.status === "granted")).toEqual([]);
   });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

@@ -12,16 +12,17 @@ export function SiteFooter() {
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="font-display text-lg font-extrabold text-primary">{ORG.name}</p>
+            <p className="font-display text-lg font-extrabold text-primary">{ORG.fullName}</p>
             <p className="text-sm text-sage">{ORG.tagline}</p>
             <p className="mt-3 max-w-md text-sm text-muted-foreground">
-              مصدر للتثقيف والإرشاد والتطوير الذاتي، وليست بديلًا عن العلاج النفسي أو الطب النفسي.
+              مصدر للتثقيف والإرشاد والتطوير الذاتي، وليس بديلًا عن العلاج النفسي أو الطب النفسي.
             </p>
           </div>
           <nav aria-label="روابط التذييل" className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="text-ink/80 hover:text-primary">{n.label}</Link>
             ))}
+            <Link to="/partners" hash="accreditations" className="text-ink/80 hover:text-primary">الاعتمادات</Link>
             <Link to="/about" hash="ethics" className="text-ink/80 hover:text-primary">الميثاق الأخلاقي</Link>
           </nav>
         </div>
