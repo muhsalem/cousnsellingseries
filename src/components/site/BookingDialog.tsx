@@ -3,15 +3,14 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PROGRAM_FORMAT, type Program } from "@/data/programs";
-import { formatDateAr } from "@/data/site";
+import { formatDateAr, NO_SENSITIVE_DATA } from "@/data/site";
 import { bookingSchema, fieldErrors, roles } from "@/lib/forms.schema";
 import { submitBooking } from "@/lib/forms.functions";
-import { Field, selectCls } from "./Section";
+import { CheckField, Field, selectCls } from "./Section";
 
 export function BookingDialog({ program, onClose }: { program: Program | null; onClose: () => void }) {
   return (
@@ -25,6 +24,7 @@ export function BookingDialog({ program, onClose }: { program: Program | null; o
 
 function BookingForm({ program, onClose }: { program: Program; onClose: () => void }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const send = useMutation({ mutationFn: useServerFn(submitBooking) });
@@ -40,6 +40,7 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
       phone: String(d.get("phone") ?? ""),
       role: String(d.get("role") ?? ""),
       notes: String(d.get("notes") ?? ""),
+      adult,
       consent,
     });
     setProblem(null);
@@ -93,17 +94,17 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
             </select>
           </Field>
           <Field id="notes" label="ما الذي تتوقعه من البرنامج؟ (اختياري)" error={errors["notes"]}>
-            <Textarea id="notes" name="notes" rows={3} maxLength={500} />
+            <Textarea id="notes" name="notes" rows={3} maxLength={500} aria-describedby="notes-hint" />
+            <p id="notes-hint" className="text-xs text-muted-foreground">{NO_SENSITIVE_DATA}</p>
           </Field>
-          <div>
-            <div className="flex items-start gap-3">
-              <Checkbox id="b-consent" checked={consent} onCheckedChange={(v) => setConsent(v === true)} aria-describedby="b-consent-err" className="mt-1" />
-              <label htmlFor="b-consent" className="text-sm leading-7">
-                أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وأوافق على استخدام بياناتي للتواصل بشأن الحجز فقط.
-              </label>
-            </div>
-            {errors["consent"] && <p id="b-consent-err" className="mt-1 text-sm text-destructive">{errors["consent"]}</p>}
-          </div>
+          <CheckField id="b-adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
+          <CheckField
+            id="b-consent"
+            label="أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وأوافق على استخدام بياناتي للتواصل بشأن الحجز فقط."
+            checked={consent}
+            onChange={setConsent}
+            error={errors["consent"]}
+          />
           {problem && <p role="alert" className="text-sm text-destructive">{problem}</p>}
           <Button type="submit" className="w-full" size="lg" disabled={send.isPending}>
             {send.isPending ? "جارٍ الحجز…" : "أكّد الحجز"}

@@ -53,7 +53,7 @@ export const services = [
   { title: "اكتشاف الذات", text: "التعرّف على القيم والاهتمامات ونقاط القوة." },
   { title: "التوجيه الشخصي", text: "تحديد الأهداف ومتابعة خطة النمو الشخصي." },
   { title: "تطوير المهارات الحياتية", text: "التواصل، وإدارة الوقت، واتخاذ القرار." },
-  { title: "التوجيه الروحي والقيمي", text: "ربط الاختيارات اليومية بالقيم والمعنى." },
+  { title: "التوجيه الروحي والقيمي", text: "ربط الاختيارات اليومية بالقيم والمعنى، بما يحترم معتقد المستفيد وخلفيته دون فرض توجّه معيّن." },
 ];
 
 export const sessionFormats = [
@@ -112,7 +112,7 @@ export const practitionerPrograms = [
 ];
 
 export const principles = [
-  { title: "خصوصية البيانات", text: "لا نجمع إلا ما يلزم للتواصل، ولا نشاركه مع أي طرف آخر." },
+  { title: "خصوصية البيانات", text: "لا نجمع إلا ما يلزم للتواصل، ولا نبيعه ولا نشاركه لأغراض تسويقية. تُحفظ البيانات لدى مزوّدي استضافة تقنية يعملون لصالح المركز." },
   { title: "الموافقة المستنيرة", text: "يعرف المستفيد طبيعة الخدمة وحدودها قبل أن يبدأ." },
   { title: "سرية الجلسات", text: "الجلسات الإرشادية الخاصة لا تُسجَّل تلقائيًا ولا تُنشر." },
   { title: "حماية الأطفال", text: "خدمات من هم دون الثامنة عشرة تتم بموافقة ولي الأمر ومشاركته." },
@@ -133,13 +133,6 @@ export const phases = [
 export type AccreditationStatus = "target" | "applied" | "granted" | "preparing";
 
 export const accreditations: { id: string; title: string; latin?: string; text: string; status: AccreditationStatus }[] = [
-  {
-    id: "iacs",
-    title: "الاعتماد الدولي لخدمات الإرشاد",
-    latin: "International Accreditation of Counseling Services (IACS)",
-    text: "اعتماد دولي متخصص في خدمات الإرشاد. يعمل المركز على استيفاء معاييره؛ لم يُمنح المركز هذا الاعتماد بعد.",
-    status: "target",
-  },
   { id: "license", title: "ترخيص مزاولة النشاط", text: "بيانات الترخيص والجهة المانحة تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "programs", title: "اعتماد البرامج التدريبية", text: "الجهات المعتمِدة لبرامج الأكاديمية وشهاداتها تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "counselors", title: "مؤهلات المرشدين وتراخيصهم", text: "مؤهلات كل مرشد وترخيصه تُنشر مع ملفه قبل فتح حجز الجلسات.", status: "preparing" },
@@ -153,6 +146,13 @@ export const partnershipKinds = [
   { title: "جهات الإحالة المرخّصة", text: "معالجون وأطباء نفسيون مرخّصون نُحيل إليهم ما يتجاوز حدود الإرشاد." },
   { title: "جهات العمل", text: "برامج الإرشاد المهني والمهارات الحياتية للعاملين." },
 ];
+
+/** Shown in the footer; what the site does for accessibility, without claiming a formal audit. */
+export const ACCESSIBILITY =
+  "نراعي في الموقع: الكتابة من اليمين إلى اليسار، وعناوين واضحة لكل حقل في النماذج، ورسائل أخطاء تقرؤها برامج قراءة الشاشة، وإمكانية التنقل بلوحة المفاتيح. لم يخضع الموقع بعد لتدقيق رسمي لإمكانية الوصول.";
+
+/** Sensitive details have no place in free-text fields; shown under them. */
+export const NO_SENSITIVE_DATA = "لا تكتب هنا معلومات صحية أو نفسية أو تفاصيل شخصية حساسة.";
 
 export const EMERGENCY =
   "هذه المنصة لا تقدم خدمات طوارئ. إذا كنت في خطر أو تفكر في إيذاء نفسك، فتواصل فورًا مع خدمات الطوارئ في بلدك أو توجّه إلى أقرب مستشفى.";

@@ -13,11 +13,15 @@ const optional = (max: number) =>
     .optional()
     .transform((v) => v || undefined);
 
+/** Minors' data needs a guardian's consent, which the forms cannot collect yet, so only adults may submit. */
+const adult = z.literal(true, { errorMap: () => ({ message: "هذا النموذج لمن أعمارهم ١٨ سنة فأكثر. إن كنت دون ذلك، فليسجّل ولي أمرك بدلًا منك." }) });
+
 export const interestSchema = z.object({
   name: optional(100),
   email,
   topic: z.string().trim().min(1, "يرجى اختيار موضوع.").max(40),
   role,
+  adult,
   consent: z.literal(true, { errorMap: () => ({ message: "الموافقة مطلوبة للمتابعة." }) }),
 });
 
@@ -33,6 +37,7 @@ export const bookingSchema = z.object({
     .transform((v) => v || undefined),
   role,
   notes: optional(500),
+  adult,
   consent: z.literal(true, { errorMap: () => ({ message: "الموافقة مطلوبة للمتابعة." }) }),
 });
 

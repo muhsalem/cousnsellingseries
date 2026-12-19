@@ -12,9 +12,9 @@ describe("App routing", () => {
     expect(nav.map((item) => item.to)).not.toContain("/lifespan");
     expect(pillars.map((item) => item.to)).not.toContain("/lifespan");
   });
-  it("lists IACS as a target accreditation and claims no granted accreditation", () => {
+  it("does not list IACS, which accredits campus counselling centres only, and claims no granted accreditation", () => {
     expect(nav.map((item) => item.to)).toContain("/partners");
-    expect(accreditations.find((a) => a.id === "iacs")?.status).toBe("target");
+    expect(accreditations.find((a) => a.id === "iacs")).toBeUndefined();
     expect(accreditations.filter((a) => a.status === "granted")).toEqual([]);
   });
   it("matches a page for / instead of falling back to not found", () => {
