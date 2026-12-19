@@ -11,6 +11,11 @@
 - [ ] Session requests table with guardian consent for minors (blocked: hosted database paused, Cloud credits needed)
 - [ ] Scientific review and references for the lifespan book — waiting on the author
 - [ ] Browser check of all pages and of both forms (database was unreachable during the build)
+- [x] Book order requests (digital PDF and printed, shipping inside Egypt) with manual payment by email; no prices set, so ordering stays closed
+- [x] Each scheduled program offers live online booking and a recorded option shown as preparing, with its own interest form
+- [ ] Apply migration 0001_create_book_orders to the hosted database before opening orders
+- [ ] Publish terms of use and refund policy, then set book prices in src/data/store.ts — waiting on the owner
+- [ ] Recorded program videos, hosting and price — waiting on the owner
 - [ ] Member accounts and membership levels
 - [ ] Counseling session booking and payments
 - [ ] Video library and live events

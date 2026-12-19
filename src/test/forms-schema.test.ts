@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { books } from "@/data/books";
 import { programs } from "@/data/programs";
-import { bookingSchema, interestSchema } from "@/lib/forms.schema";
+import { bookPrices, orderableFormats } from "@/data/store";
+import { bookingSchema, interestSchema, orderSchema } from "@/lib/forms.schema";
 
 const booking = { programId: "self", fullName: "سارة أحمد", email: "sara@example.com", role: "طالب", adult: true, consent: true };
 
@@ -41,5 +42,43 @@ describe("interest rules", () => {
     expect(interestSchema.safeParse({ ...ok, topic: "" }).success).toBe(false);
     expect(interestSchema.safeParse({ ...ok, consent: false }).success).toBe(false);
     expect(interestSchema.safeParse({ ...ok, adult: false }).success).toBe(false);
+  });
+});
+
+describe("book order rules", () => {
+  const digital = { bookId: "self", format: "digital", quantity: 1, fullName: "سارة أحمد", email: "sara@example.com", adult: true, consent: true };
+  const print = { ...digital, format: "print", quantity: 2, phone: "01000000000", governorate: "الجيزة", city: "الدقي", address: "١٢ شارع التحرير، الدور الثالث" };
+
+  afterEach(() => {
+    bookPrices.self = { digital: null, print: null };
+    bookPrices.lifespan = { digital: null, print: null };
+  });
+
+  it("ships with no prices, so nothing can be ordered until the owner sets one", () => {
+    for (const b of books) expect(orderableFormats(b.id)).toEqual([]);
+    expect(orderSchema.safeParse(digital).success).toBe(false);
+  });
+  it("accepts a priced digital order and refuses more than one digital copy", () => {
+    bookPrices.self.digital = 100;
+    expect(orderSchema.safeParse(digital).success).toBe(true);
+    expect(orderSchema.safeParse({ ...digital, quantity: 2 }).success).toBe(false);
+    expect(orderSchema.safeParse({ ...digital, format: "print" }).success).toBe(false);
+  });
+  it("needs a phone and a full Egyptian address for printed copies", () => {
+    bookPrices.self.print = 150;
+    expect(orderSchema.safeParse(print).success).toBe(true);
+    expect(orderSchema.safeParse({ ...print, phone: "" }).success).toBe(false);
+    expect(orderSchema.safeParse({ ...print, governorate: "باريس" }).success).toBe(false);
+    expect(orderSchema.safeParse({ ...print, address: "" }).success).toBe(false);
+    expect(orderSchema.safeParse({ ...print, quantity: 11 }).success).toBe(false);
+  });
+  it("never sells the unpublished lifespan book, even with a price", () => {
+    bookPrices.lifespan.digital = 100;
+    expect(orderSchema.safeParse({ ...digital, bookId: "lifespan" }).success).toBe(false);
+  });
+  it("requires an adult buyer and consent", () => {
+    bookPrices.self.digital = 100;
+    expect(orderSchema.safeParse({ ...digital, adult: false }).success).toBe(false);
+    expect(orderSchema.safeParse({ ...digital, consent: false }).success).toBe(false);
   });
 });

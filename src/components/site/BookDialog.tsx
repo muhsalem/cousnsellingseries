@@ -4,8 +4,9 @@ import { BookCover } from "@/components/BookCover";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { Book } from "@/data/books";
+import { orderableFormats } from "@/data/store";
 
-export function BookDialog({ book, onClose }: { book: Book | null; onClose: () => void }) {
+export function BookDialog({ book, onClose, onOrder }: { book: Book | null; onClose: () => void; onOrder?: (b: Book) => void }) {
   return (
     <Dialog open={!!book} onOpenChange={(o) => !o && onClose()}>
       <DialogContent dir="rtl" className="max-h-[90vh] overflow-y-auto bg-background sm:max-w-2xl">
@@ -34,6 +35,7 @@ export function BookDialog({ book, onClose }: { book: Book | null; onClose: () =
                 <h4 className="mt-5 font-bold text-primary">الفائدة العملية</h4>
                 <p className="mt-1 text-sm text-muted-foreground">{book.benefit}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
+                  {onOrder && orderableFormats(book.id).length > 0 && <Button onClick={() => onOrder(book)}>اطلب الكتاب</Button>}
                   <Button asChild onClick={onClose}>
                     <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "انتقل إلى البرنامج في الأكاديمية" : "احجز برنامج الكتاب"}</Link>
                   </Button>
