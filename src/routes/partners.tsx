@@ -47,7 +47,7 @@ function Partners() {
       />
       <section id="accreditations" className="section scroll-mt-20">
         <div className="mx-auto max-w-5xl px-5">
-          <SectionHead eyebrow="الاعتمادات" title="معايير نعمل على استيفائها" />
+          <SectionHead eyebrow="الاعتمادات" title="التراخيص والاعتمادات" text="لا نعرض ترخيصًا أو اعتمادًا قبل الحصول عليه فعلًا. البطاقات التالية تُستكمل ببياناتها عند توثيقها." />
           {lead && (
             <article className="mt-12 grid gap-5 rounded-xl border border-gold/50 bg-card p-7 shadow-soft sm:grid-cols-[auto_minmax(0,1fr)] sm:p-9">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-gold">
