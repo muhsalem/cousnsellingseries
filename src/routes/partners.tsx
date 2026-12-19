@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Award, Handshake } from "lucide-react";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
-import { ORG, accreditations, partnershipKinds, type AccreditationStatus } from "@/data/site";
+import { ORG, accreditations, partnershipKinds, type AccreditationStatus, type CredentialKind } from "@/data/site";
 
 const TITLE = `الشراكات والاعتمادات | ${ORG.name}`;
 const DESC = `ترخيص ${ORG.fullName} واعتماداته وأنواع الشراكات المستهدفة، تُنشر عند توثيقها.`;
@@ -21,17 +21,16 @@ export const Route = createFileRoute("/partners")({
   component: Partners,
 });
 
-const LABELS: Record<Exclude<AccreditationStatus, "preparing">, string> = {
-  target: "اعتماد مستهدف · لم يُمنح بعد",
-  applied: "طلب قيد المراجعة",
-  granted: "معتمد",
+const LABELS: Record<CredentialKind, Record<Exclude<AccreditationStatus, "preparing">, string>> = {
+  accreditation: { target: "اعتماد مستهدف · لم يُمنح بعد", applied: "طلب قيد المراجعة", granted: "معتمد" },
+  membership: { target: "عضوية مستهدفة · لم تكتمل بعد", applied: "طلب عضوية قيد المراجعة", granted: "عضو" },
 };
 
-function AccreditationBadge({ status }: { status: AccreditationStatus }) {
+function AccreditationBadge({ status, kind = "accreditation" }: { status: AccreditationStatus; kind?: CredentialKind | undefined }) {
   if (status === "preparing") return <StatusBadge status="preparing" />;
   return (
     <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${status === "granted" ? "bg-primary text-primary-foreground" : "bg-gold/20 text-accent-foreground"}`}>
-      {LABELS[status]}
+      {LABELS[kind][status]}
     </span>
   );
 }
@@ -54,7 +53,7 @@ function Partners() {
                 <Award className="h-7 w-7" aria-hidden />
               </span>
               <div className="min-w-0">
-                <AccreditationBadge status={lead.status} />
+                <AccreditationBadge status={lead.status} kind={lead.kind} />
                 <h3 className="mt-3 text-2xl font-extrabold text-primary">{lead.title}</h3>
                 {lead.latin && <p dir="ltr" lang="en" className="mt-1 text-right text-sm text-sage">{lead.latin}</p>}
                 <p className="mt-3 text-muted-foreground">{lead.text}</p>
@@ -64,8 +63,9 @@ function Partners() {
           <ul className="mt-5 grid gap-5 sm:grid-cols-2">
             {rest.map((a) => (
               <li key={a.id} className="rounded-xl border border-border bg-card p-6">
-                <AccreditationBadge status={a.status} />
+                <AccreditationBadge status={a.status} kind={a.kind} />
                 <h3 className="mt-3 text-lg font-bold text-primary">{a.title}</h3>
+                {a.latin && <p dir="ltr" lang="en" className="mt-1 text-right text-xs text-sage">{a.latin}</p>}
                 <p className="mt-2 text-sm text-muted-foreground">{a.text}</p>
               </li>
             ))}

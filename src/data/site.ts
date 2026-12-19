@@ -132,8 +132,19 @@ export const phases = [
 /** "target" = the centre is working towards it; never shown as granted. Only the owner can confirm "granted". */
 export type AccreditationStatus = "target" | "applied" | "granted" | "preparing";
 
-export const accreditations: { id: string; title: string; latin?: string; text: string; status: AccreditationStatus }[] = [
+/** "membership" = belonging to a professional body; it is not accreditation and is labelled as such. */
+export type CredentialKind = "accreditation" | "membership";
+
+export const accreditations: { id: string; title: string; latin?: string; text: string; status: AccreditationStatus; kind?: CredentialKind }[] = [
   { id: "license", title: "ترخيص مزاولة النشاط", text: "بيانات الترخيص والجهة المانحة تُنشر هنا عند توفرها.", status: "preparing" },
+  {
+    id: "iac",
+    title: "عضوية الرابطة الدولية للإرشاد",
+    latin: "International Association for Counselling (IAC)",
+    text: "رابطة دولية تضم جمعيات ومؤسسات وخدمات إرشاد. العضوية فيها ليست اعتمادًا ولا ترخيصًا. يعمل المركز على الانضمام إليها، ولم تكتمل العضوية بعد.",
+    status: "target",
+    kind: "membership",
+  },
   { id: "programs", title: "اعتماد البرامج التدريبية", text: "الجهات المعتمِدة لبرامج الأكاديمية وشهاداتها تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "counselors", title: "مؤهلات المرشدين وتراخيصهم", text: "مؤهلات كل مرشد وترخيصه تُنشر مع ملفه قبل فتح حجز الجلسات.", status: "preparing" },
   { id: "review", title: "المراجعة العلمية للمحتوى", text: "أسماء المراجعين العلميين للكتب والبرامج تُنشر بعد اكتمال المراجعة.", status: "preparing" },

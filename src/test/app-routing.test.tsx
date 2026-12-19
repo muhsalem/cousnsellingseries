@@ -17,6 +17,11 @@ describe("App routing", () => {
     expect(accreditations.find((a) => a.id === "iacs")).toBeUndefined();
     expect(accreditations.filter((a) => a.status === "granted")).toEqual([]);
   });
+  it("lists IAC as a membership the centre has not completed, never as an accreditation", () => {
+    const iac = accreditations.find((a) => a.id === "iac");
+    expect(iac?.kind).toBe("membership");
+    expect(iac?.status).toBe("target");
+  });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
