@@ -133,13 +133,6 @@ export const phases = [
 export type AccreditationStatus = "target" | "applied" | "granted" | "preparing";
 
 export const accreditations: { id: string; title: string; latin?: string; text: string; status: AccreditationStatus }[] = [
-  {
-    id: "iacs",
-    title: "الاعتماد الدولي لخدمات الإرشاد",
-    latin: "International Accreditation of Counseling Services (IACS)",
-    text: "اعتماد دولي متخصص في خدمات الإرشاد. يعمل المركز على استيفاء معاييره؛ لم يُمنح المركز هذا الاعتماد بعد.",
-    status: "target",
-  },
   { id: "license", title: "ترخيص مزاولة النشاط", text: "بيانات الترخيص والجهة المانحة تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "programs", title: "اعتماد البرامج التدريبية", text: "الجهات المعتمِدة لبرامج الأكاديمية وشهاداتها تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "counselors", title: "مؤهلات المرشدين وتراخيصهم", text: "مؤهلات كل مرشد وترخيصه تُنشر مع ملفه قبل فتح حجز الجلسات.", status: "preparing" },

@@ -5,7 +5,7 @@ import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { ORG, accreditations, partnershipKinds, type AccreditationStatus } from "@/data/site";
 
 const TITLE = `الشراكات والاعتمادات | ${ORG.name}`;
-const DESC = `الاعتمادات التي يسعى إليها ${ORG.fullName}، ومنها الاعتماد الدولي لخدمات الإرشاد (IACS)، وأنواع الشراكات المستهدفة.`;
+const DESC = `ترخيص ${ORG.fullName} واعتماداته وأنواع الشراكات المستهدفة، تُنشر عند توثيقها.`;
 
 export const Route = createFileRoute("/partners")({
   head: () => ({
