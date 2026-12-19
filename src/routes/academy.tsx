@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CalendarDays, Check } from "lucide-react";
+import { CalendarDays, Check, PlayCircle, Radio } from "lucide-react";
 import { books } from "@/data/books";
 import { PROGRAM_FORMAT, programs, type Program } from "@/data/programs";
 import { ORG, formatDateAr, practitionerPrograms } from "@/data/site";
+import { RECORDED_PROGRAMS_STATUS } from "@/data/store";
 import { BookCover } from "@/components/BookCover";
 import { BookingDialog } from "@/components/site/BookingDialog";
 import { InterestForm } from "@/components/site/InterestForm";
@@ -11,7 +12,7 @@ import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 
 const TITLE = `الأكاديمية | ${ORG.name}`;
-const DESC = "برنامج إرشادي تطبيقي لكل كتاب من سلسلة الإرشاد، مع حجز مقعد في الدورة القادمة.";
+const DESC = "برنامج إرشادي تطبيقي لكل كتاب من سلسلة الإرشاد: حجز مقعد في الدورة المباشرة القادمة عبر الإنترنت، ونسخ مسجّلة قيد الإعداد.";
 
 export const Route = createFileRoute("/academy")({
   head: () => ({
@@ -34,7 +35,7 @@ function Academy() {
       <PageHero
         eyebrow="الأكاديمية التعليمية والتدريبية"
         title="برنامج إرشادي لكل كتاب"
-        text="برامج تثقيفية تطبيقية للجمهور تحوّل محاور كل كتاب إلى لقاءات وتمارين. احجز مقعدك في الدورة القادمة."
+        text="برامج تثقيفية تطبيقية للجمهور تحوّل محاور كل كتاب إلى لقاءات وتمارين. احجز مقعدك في الدورة المباشرة القادمة، أو سجّل اهتمامك بالنسخة المسجّلة."
       />
       <section className="section">
         <div className="mx-auto max-w-6xl px-5">
@@ -63,9 +64,24 @@ function Academy() {
                         <li key={t} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden />{t}</li>
                       ))}
                     </ul>
-                    {p.cohortStart ? <Button className="mt-5" onClick={() => setBooking(p)} aria-label={`احجز مقعدك في ${p.title}`}>
-                      احجز مقعدك
-                    </Button> : <Button asChild className="mt-5" variant="outline"><Link to="/library" hash={`book-${p.id}`}>انتقل إلى الكتاب في المكتبة</Link></Button>}
+                    {p.cohortStart ? (
+                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-lg border border-border p-3">
+                          <p className="flex items-center gap-2 text-sm font-bold text-primary"><Radio className="h-4 w-4 text-gold" aria-hidden />مباشر عبر الإنترنت</p>
+                          <p className="mt-1 text-xs text-muted-foreground">لقاء أسبوعي جماعي · مجانًا</p>
+                          <Button size="sm" className="mt-3 w-full" onClick={() => setBooking(p)} aria-label={`احجز مقعدك في ${p.title} المباشر`}>
+                            احجز مقعدك
+                          </Button>
+                        </div>
+                        <div className="rounded-lg border border-border p-3">
+                          <p className="flex items-center gap-2 text-sm font-bold text-primary"><PlayCircle className="h-4 w-4 text-gold" aria-hidden />مسجّل</p>
+                          <div className="mt-1"><StatusBadge status={RECORDED_PROGRAMS_STATUS} /></div>
+                          <Button asChild size="sm" variant="outline" className="mt-3 w-full">
+                            <Link to="/academy" hash="recorded" aria-label={`أبلغني عند توفر ${p.title} المسجّل`}>أبلغني عند توفره</Link>
+                          </Button>
+                        </div>
+                      </div>
+                    ) : <Button asChild className="mt-5" variant="outline"><Link to="/library" hash={`book-${p.id}`}>انتقل إلى الكتاب في المكتبة</Link></Button>}
                   </div>
                 </article>
               );
@@ -76,6 +92,12 @@ function Academy() {
           </p>
         </div>
       </section>
+      <InterestForm
+        id="recorded"
+        eyebrow="البرامج المسجّلة"
+        title="أبلغني عند توفر النسخة المسجّلة"
+        topics={programs.filter((p) => p.cohortStart).map((p) => ({ value: `recorded-${p.id}`, label: p.title }))}
+      />
       <section className="section bg-card">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHead eyebrow="برامج تأهيل الممارسين" title="تدريب مهني للمرشدين" text="تدريب مهني يختلف عن المؤهل الأكاديمي وعن الترخيص المهني، ولا يغني عنهما." />
@@ -87,7 +109,7 @@ function Academy() {
           </ul>
         </div>
       </section>
-      <InterestForm title="أبلغني عند فتح برامج الممارسين" topic="practitioner-programs" />
+      <InterestForm id="practitioners" title="أبلغني عند فتح برامج الممارسين" topic="practitioner-programs" />
       <BookingDialog program={booking} onClose={() => setBooking(null)} />
     </>
   );

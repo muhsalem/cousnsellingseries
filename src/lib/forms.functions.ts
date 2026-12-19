@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { programById } from "@/data/programs";
-import { bookingSchema, interestSchema } from "./forms.schema";
+import { bookPrice } from "@/data/store";
+import { bookingSchema, interestSchema, orderSchema } from "./forms.schema";
 
 export type SubmitResult = { ok: true } | { ok: false; reason: "duplicate" | "failed" };
 
@@ -40,6 +41,34 @@ export const submitBooking = createServerFn({ method: "POST" })
     if (error) {
       if (error.code === "23505") return { ok: false, reason: "duplicate" };
       console.error("booking failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });
+
+export const submitOrder = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => orderSchema.parse(d))
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    // The price comes from the catalogue, never from the visitor; the schema has already
+    // rejected formats without one.
+    const unitPrice = bookPrice(data.bookId, data.format);
+    if (unitPrice === null) return { ok: false, reason: "failed" };
+    const print = data.format === "print";
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("book_orders").insert({
+      book_id: data.bookId,
+      format: data.format,
+      quantity: data.quantity,
+      unit_price: unitPrice,
+      full_name: data.fullName,
+      email: data.email.toLowerCase(),
+      phone: data.phone ?? null,
+      governorate: print ? (data.governorate ?? null) : null,
+      city: print ? (data.city ?? null) : null,
+      address: print ? (data.address ?? null) : null,
+    });
+    if (error) {
+      console.error("book order failed", error.message);
       return { ok: false, reason: "failed" };
     }
     return { ok: true };

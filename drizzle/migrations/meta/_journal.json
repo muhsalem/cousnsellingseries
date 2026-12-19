@@ -8,6 +8,13 @@
       "when": 1796116927427,
       "tag": "0000_create_program_bookings_and_interest",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797717876979,
+      "tag": "0001_create_book_orders",
+      "breakpoints": true
     }
   ]
 }

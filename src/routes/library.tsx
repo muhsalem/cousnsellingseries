@@ -5,6 +5,8 @@ import { books, audiences, features, faqs, type Book, type BookId } from "@/data
 import { ORG, shelves } from "@/data/site";
 import { BookCover } from "@/components/BookCover";
 import { BookDialog } from "@/components/site/BookDialog";
+import { OrderDialog } from "@/components/site/OrderDialog";
+import { BOOK_FORMATS, bookPrice, formatPrice, orderableFormats, UNPUBLISHED_BOOKS } from "@/data/store";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,11 @@ const byId = (id: BookId) => books.find((b) => b.id === id)!;
 
 function Library() {
   const [open, setOpen] = useState<Book | null>(null);
+  const [ordering, setOrdering] = useState<Book | null>(null);
+  const order = (b: Book) => {
+    setOpen(null);
+    setOrdering(b);
+  };
   return (
     <>
       <PageHero
@@ -35,7 +42,7 @@ function Library() {
         title="سلسلة الإرشاد: ثمانية كتب"
         text="كتب تبني على بعضها في رحلة متدرجة: من فهم الذات إلى التعلّم واختيار التخصص والمهنة، ثم المشاعر والزواج والتربية والنمو الإنساني عبر مراحل العمر."
       />
-      <Books onOpen={setOpen} />
+      <Books onOpen={setOpen} onOrder={order} />
       <Journey />
       <Audience />
       <Features />
@@ -45,7 +52,8 @@ function Library() {
         title="كن أول من يعرف بصدور الكتب"
         topics={[...books.map((b) => ({ value: b.id, label: b.title })), { value: "all", label: "السلسلة كاملة" }]}
       />
-      <BookDialog book={open} onClose={() => setOpen(null)} />
+      <BookDialog book={open} onClose={() => setOpen(null)} onOrder={order} />
+      <OrderDialog book={ordering} onClose={() => setOrdering(null)} />
     </>
   );
 }
@@ -75,7 +83,22 @@ function Shelves() {
   );
 }
 
-function Books({ onOpen }: { onOpen: (b: Book) => void }) {
+function BookPrices({ book }: { book: Book }) {
+  const formats = orderableFormats(book.id);
+  if (formats.length === 0)
+    return <p className="mt-5 text-sm text-muted-foreground">النسختان الرقمية والمطبوعة: يُفتح الطلب عند إعلان السعر.</p>;
+  return (
+    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      {formats.map((f) => (
+        <li key={f}>
+          {BOOK_FORMATS[f].label}: <strong className="text-primary">{formatPrice(bookPrice(book.id, f) ?? 0)}</strong>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Books({ onOpen, onOrder }: { onOpen: (b: Book) => void; onOrder: (b: Book) => void }) {
   return (
     <section id="books" className="section bg-card">
       <div className="mx-auto max-w-6xl px-5">
@@ -111,7 +134,11 @@ function Books({ onOpen }: { onOpen: (b: Book) => void }) {
                   <strong className="text-primary">الفائدة: </strong>
                   {b.benefit}
                 </p>
+                {!UNPUBLISHED_BOOKS.includes(b.id) && <BookPrices book={b} />}
                 <div className="mt-6 flex flex-wrap gap-3">
+                {orderableFormats(b.id).length > 0 && (
+                  <Button onClick={() => onOrder(b)} aria-label={`اطلب كتاب ${b.title}`}>اطلب الكتاب</Button>
+                )}
                 <Button variant="outline" onClick={() => onOpen(b)}>
                   تفاصيل الكتاب <ArrowLeft />
                 </Button>

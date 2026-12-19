@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      book_orders: {
+        Row: {
+          address: string | null
+          book_id: string
+          city: string | null
+          created_at: string
+          currency: string
+          email: string
+          format: string
+          full_name: string
+          governorate: string | null
+          id: string
+          phone: string | null
+          quantity: number
+          status: string
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          book_id: string
+          city?: string | null
+          created_at?: string
+          currency?: string
+          email: string
+          format: string
+          full_name: string
+          governorate?: string | null
+          id?: string
+          phone?: string | null
+          quantity?: number
+          status?: string
+          unit_price: number
+        }
+        Update: {
+          address?: string | null
+          book_id?: string
+          city?: string | null
+          created_at?: string
+          currency?: string
+          email?: string
+          format?: string
+          full_name?: string
+          governorate?: string | null
+          id?: string
+          phone?: string | null
+          quantity?: number
+          status?: string
+          unit_price?: number
+        }
+        Relationships: []
+      }
       interest_signups: {
         Row: {
           attendee_role: string
