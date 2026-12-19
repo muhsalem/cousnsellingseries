@@ -3,11 +3,10 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { fieldErrors, interestSchema, roles } from "@/lib/forms.schema";
 import { submitInterest } from "@/lib/forms.functions";
-import { Field, SectionHead, selectCls } from "./Section";
+import { CheckField, Field, SectionHead, selectCls } from "./Section";
 
 interface Props {
   title?: string;
@@ -19,6 +18,7 @@ interface Props {
 
 export function InterestForm({ title = "كن أول من يعرف", topics, topic, consentText = "أوافق على استخدام بياناتي للتواصل معي بشأن هذا الموضوع فقط." }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
   const [failed, setFailed] = useState(false);
   const send = useMutation({ mutationFn: useServerFn(submitInterest) });
@@ -32,6 +32,7 @@ export function InterestForm({ title = "كن أول من يعرف", topics, topi
       email: String(d.get("email") ?? ""),
       topic: topic ?? String(d.get("topic") ?? ""),
       role: String(d.get("role") ?? ""),
+      adult,
       consent,
     });
     setFailed(false);
@@ -72,13 +73,8 @@ export function InterestForm({ title = "كن أول من يعرف", topics, topi
                 {roles.map((r) => <option key={r}>{r}</option>)}
               </select>
             </Field>
-            <div>
-              <div className="flex items-start gap-3">
-                <Checkbox id="consent" checked={consent} onCheckedChange={(v) => setConsent(v === true)} aria-describedby="consent-err" className="mt-1" />
-                <label htmlFor="consent" className="text-sm leading-7">{consentText}</label>
-              </div>
-              {errors["consent"] && <p id="consent-err" className="mt-1 text-sm text-destructive">{errors["consent"]}</p>}
-            </div>
+            <CheckField id="adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
+            <CheckField id="consent" label={consentText} checked={consent} onChange={setConsent} error={errors["consent"]} />
             {failed && <p role="alert" className="text-sm text-destructive">تعذّر الحفظ الآن. حاول مرة أخرى بعد قليل.</p>}
             <Button type="submit" className="w-full" size="lg" disabled={send.isPending}>
               {send.isPending ? "جارٍ الحفظ…" : "سجّل اهتمامي"}

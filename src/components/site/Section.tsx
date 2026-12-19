@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import type { Status } from "@/data/site";
 
 export function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
@@ -38,6 +39,18 @@ export function Field({ id, label, error, children }: { id: string; label: strin
       <label htmlFor={id} className="text-sm font-medium">{label}</label>
       {children}
       {error && <p id={`${id}-err`} className="text-sm text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+export function CheckField({ id, label, checked, onChange, error }: { id: string; label: ReactNode; checked: boolean; onChange: (v: boolean) => void; error?: string | undefined }) {
+  return (
+    <div>
+      <div className="flex items-start gap-3">
+        <Checkbox id={id} checked={checked} onCheckedChange={(v) => onChange(v === true)} aria-invalid={!!error} aria-describedby={`${id}-err`} className="mt-1" />
+        <label htmlFor={id} className="text-sm leading-7">{label}</label>
+      </div>
+      {error && <p id={`${id}-err`} className="mt-1 text-sm text-destructive">{error}</p>}
     </div>
   );
 }

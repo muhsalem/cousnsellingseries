@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LifeBuoy } from "lucide-react";
-import { EMERGENCY, nav, ORG } from "@/data/site";
+import { ACCESSIBILITY, EMERGENCY, nav, ORG } from "@/data/site";
 
 export function SiteFooter() {
   return (
@@ -26,6 +26,10 @@ export function SiteFooter() {
             <Link to="/about" hash="ethics" className="text-ink/80 hover:text-primary">الميثاق الأخلاقي</Link>
           </nav>
         </div>
+        <p id="accessibility" className="mt-10 border-t border-border pt-6 text-xs leading-6 text-muted-foreground">
+          <span className="font-medium text-ink/80">إمكانية الوصول: </span>
+          {ACCESSIBILITY}
+        </p>
       </div>
     </footer>
   );
