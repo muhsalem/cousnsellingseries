@@ -25,6 +25,7 @@ export function SiteFooter() {
             <Link to="/partners" hash="accreditations" className="text-ink/80 hover:text-primary">الاعتمادات</Link>
             <Link to="/about" hash="ethics" className="text-ink/80 hover:text-primary">الميثاق الأخلاقي</Link>
             <Link to="/privacy" className="text-ink/80 hover:text-primary">سياسة الخصوصية</Link>
+            <Link to="/terms" className="text-ink/80 hover:text-primary">شروط الاستخدام</Link>
           </nav>
         </div>
         <p id="accessibility" className="mt-10 border-t border-border pt-6 text-xs leading-6 text-muted-foreground">

@@ -10,7 +10,7 @@ import { PROGRAM_FORMAT, SCREENING, type Program } from "@/data/programs";
 import { formatDateAr, NO_SENSITIVE_DATA } from "@/data/site";
 import { bookingSchema, fieldErrors, roles } from "@/lib/forms.schema";
 import { submitBooking } from "@/lib/forms.functions";
-import { CheckField, Field, PrivacyLink, selectCls } from "./Section";
+import { CheckField, Field, PrivacyLink, TermsLink, selectCls } from "./Section";
 
 export function BookingDialog({ program, onClose }: { program: Program | null; onClose: () => void }) {
   return (
@@ -126,7 +126,7 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
           <CheckField id="b-adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
           <CheckField
             id="b-consent"
-            label={<>أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وألتزم بقواعد اللقاءات الجماعية ومنها الحفاظ على سرية ما يشاركه الآخرون، وأوافق على استخدام بياناتي للتواصل بشأن الحجز فقط. انظر <PrivacyLink />.</>}
+            label={<>أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وألتزم بقواعد اللقاءات الجماعية ومنها الحفاظ على سرية ما يشاركه الآخرون، وأوافق على <TermsLink hash="programs" /> وعلى استخدام بياناتي للتواصل بشأن الحجز فقط وفق <PrivacyLink />.</>}
             checked={consent}
             onChange={setConsent}
             error={errors["consent"]}

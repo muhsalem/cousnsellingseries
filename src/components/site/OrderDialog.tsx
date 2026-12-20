@@ -10,7 +10,7 @@ import type { Book } from "@/data/books";
 import { BOOK_FORMATS, bookPrice, formatPrice, governorates, MAX_PRINT_COPIES, orderableFormats, PAYMENT_NOTE, type BookFormat } from "@/data/store";
 import { fieldErrors, orderRuleErrors, orderSchema } from "@/lib/forms.schema";
 import { submitOrder } from "@/lib/forms.functions";
-import { CheckField, Field, PrivacyLink, selectCls } from "./Section";
+import { CheckField, Field, PrivacyLink, TermsLink, selectCls } from "./Section";
 
 export function OrderDialog({ book, onClose }: { book: Book | null; onClose: () => void }) {
   return (
@@ -132,7 +132,7 @@ function OrderForm({ book, onClose }: { book: Book; onClose: () => void }) {
           <CheckField id="o-adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
           <CheckField
             id="o-consent"
-            label={<>{print ? "أوافق على استخدام بياناتي لتنفيذ الطلب وشحنه والتواصل بشأنه فقط." : "أوافق على استخدام بياناتي لتنفيذ الطلب والتواصل بشأنه فقط."} انظر <PrivacyLink />.</>}
+            label={<>أوافق على <TermsLink /> و<TermsLink hash="refunds">سياسة الإلغاء والاسترداد</TermsLink>، وعلى استخدام بياناتي {print ? "لتنفيذ الطلب وشحنه والتواصل بشأنه فقط" : "لتنفيذ الطلب والتواصل بشأنه فقط"} وفق <PrivacyLink />.</>}
             checked={consent}
             onChange={setConsent}
             error={errors["consent"]}

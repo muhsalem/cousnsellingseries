@@ -13,7 +13,7 @@ export const CURRENCY = "جنيه";
 /**
  * Prices in Egyptian pounds. `null` means the owner has not set a price yet, and that format
  * cannot be ordered: the site never invents a price. The lifespan book is still being written.
- * Publish the terms of use and refund policy before setting any price.
+ * The terms of use and refund policy are published at /terms (src/data/terms.ts): keep them in step with any price.
  */
 export const bookPrices: Record<BookId, Record<BookFormat, number | null>> = {
   self: { digital: null, print: null },
@@ -42,7 +42,7 @@ export const MAX_PRINT_COPIES = 10;
 
 /** Payment is arranged by hand after the order: nothing is charged on the site. */
 export const PAYMENT_NOTE =
-  "لا يتم أي دفع على الموقع. بعد استلام طلبك نراسلك على بريدك الإلكتروني بإجمالي المبلغ وتعليمات الدفع، ونرسل الكتاب بعد تأكيد الدفع.";
+  "لا يتم أي دفع على الموقع. بعد استلام طلبك نراسلك على بريدك الإلكتروني بإجمالي المبلغ وتعليمات الدفع، ونرسل الكتاب بعد تأكيد الدفع. ويمكنك إلغاء الطلب واسترداد المبلغ كاملًا قبل الإرسال.";
 
 /** Recorded versions of the guidance programs: not ready yet, so visitors can only register interest. */
 export const RECORDED_PROGRAMS_STATUS: Status = "preparing";

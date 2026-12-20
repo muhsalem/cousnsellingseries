@@ -43,3 +43,10 @@ describe("privacy policy", () => {
     expect(Object.keys(router.routesByPath)).toContain("/privacy");
   });
 });
+
+describe("terms of use", () => {
+  it("has a route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(Object.keys(router.routesByPath)).toContain("/terms");
+  });
+});
