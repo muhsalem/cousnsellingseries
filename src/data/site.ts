@@ -19,6 +19,7 @@ export const nav = [
   { to: "/videos", label: "الفيديو" },
   { to: "/partners", label: "الشراكات والاعتمادات" },
   { to: "/about", label: "عن المركز" },
+  { to: "/contact", label: "تواصل معنا" },
 ] as const;
 
 export const pillars: { to: (typeof nav)[number]["to"]; title: string; text: string; status: Status }[] = [
@@ -112,7 +113,7 @@ export const practitionerPrograms = [
 ];
 
 export const principles = [
-  { title: "خصوصية البيانات", text: "لا نجمع إلا ما يلزم للتواصل، ولا نبيعه ولا نشاركه لأغراض تسويقية. تُحفظ البيانات لدى مزوّدي استضافة تقنية يعملون لصالح المركز." },
+  { title: "خصوصية البيانات", text: "لا نجمع إلا ما يلزم للتواصل، ولا نبيعه ولا نشاركه لأغراض تسويقية. تُحفظ البيانات لدى مزوّدي استضافة تقنية يعملون لصالح المركز، ويمكنك طلب الاطلاع عليها أو تصحيحها أو حذفها من صفحة التواصل." },
   { title: "الموافقة المستنيرة", text: "يعرف المستفيد طبيعة الخدمة وحدودها قبل أن يبدأ." },
   { title: "سرية الجلسات", text: "الجلسات الإرشادية الخاصة لا تُسجَّل تلقائيًا ولا تُنشر." },
   { title: "حماية الأطفال", text: "خدمات من هم دون الثامنة عشرة تتم بموافقة ولي الأمر ومشاركته." },
@@ -160,7 +161,28 @@ export const partnershipKinds = [
 
 /** Shown in the footer; what the site does for accessibility, without claiming a formal audit. */
 export const ACCESSIBILITY =
-  "نراعي في الموقع: الكتابة من اليمين إلى اليسار، وعناوين واضحة لكل حقل في النماذج، ورسائل أخطاء تقرؤها برامج قراءة الشاشة، وإمكانية التنقل بلوحة المفاتيح. لم يخضع الموقع بعد لتدقيق رسمي لإمكانية الوصول.";
+  "نراعي في الموقع: الكتابة من اليمين إلى اليسار، وعناوين واضحة لكل حقل في النماذج، ورسائل أخطاء تقرؤها برامج قراءة الشاشة، وإمكانية التنقل بلوحة المفاتيح. لم يخضع الموقع بعد لتدقيق رسمي لإمكانية الوصول. إن واجهتك صعوبة في استخدام أي جزء منه، فأخبرنا من صفحة التواصل.";
+
+/** The centre's commitment for a first reply to a contact message or complaint. */
+export const CONTACT_RESPONSE = "خلال ثلاثة أيام عمل";
+
+/** What a visitor can write about on the contact page; `id` is stored with the message. */
+export const CONTACT_KINDS = [
+  { id: "inquiry", label: "استفسار" },
+  { id: "complaint", label: "شكوى" },
+  { id: "data", label: "طلب بشأن بياناتي (اطلاع أو تصحيح أو حذف)" },
+  { id: "accessibility", label: "صعوبة في استخدام الموقع" },
+  { id: "suggestion", label: "اقتراح" },
+] as const;
+export type ContactKind = (typeof CONTACT_KINDS)[number]["id"];
+
+/** How a complaint is handled, shown on the contact page. Only what the centre has committed to. */
+export const COMPLAINT_STEPS = [
+  { title: "الاستلام", text: `نرد على بريدك ${CONTACT_RESPONSE} لنؤكد وصول الشكوى، وقد نسألك عن تفاصيل تساعدنا على فهمها.` },
+  { title: "المراجعة", text: "نراجع ما حدث بجدية ودون انحياز، ويتولّاها قدر الإمكان شخص لم يكن طرفًا فيما تشكو منه. إن احتاجت المراجعة وقتًا أطول، أخبرناك بالموعد المتوقع." },
+  { title: "الرد بالنتيجة", text: "نكتب لك ما توصّلنا إليه وما سنفعله، ومنه الاعتذار أو التصحيح أو تغيير طريقة العمل عند الحاجة." },
+  { title: "إن لم يُرضِك الرد", text: "يمكنك الرد على رسالتنا وطلب إعادة النظر، وسنوضح لك ما يمكن فعله بعد ذلك." },
+] as const;
 
 /** Sensitive details have no place in free-text fields; shown under them. */
 export const NO_SENSITIVE_DATA = "لا تكتب هنا معلومات صحية أو نفسية أو تفاصيل شخصية حساسة.";

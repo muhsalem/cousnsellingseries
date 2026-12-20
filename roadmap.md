@@ -18,6 +18,8 @@
 - [ ] Recorded program videos, hosting and price — waiting on the owner
 - [x] Anonymous post-program survey at /feedback (ratings, retrospective before/after on each program's outcome, unmet-distress check)
 - [ ] Apply migration 0002_create_program_feedback, and send /feedback?program=<id> to participants after each cohort's last session
+- [x] Contact and complaints page at /contact: on-site form only (inquiry, complaint, data request, accessibility problem, suggestion), first reply within three working days, published complaint steps
+- [ ] Apply migration 0003_create_contact_messages, and check new messages regularly (no email notification yet)
 - [ ] Member accounts and membership levels
 - [ ] Counseling session booking and payments
 - [ ] Video library and live events
