@@ -19,6 +19,7 @@ import { Route as LibraryRouteImport } from './routes/library'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as LifespanIndexRouteImport } from './routes/lifespan.index'
 import { Route as LifespanStageIdRouteImport } from './routes/lifespan.$stageId'
@@ -73,6 +74,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideosRoute = VideosRouteImport.update({
   id: '/videos',
   path: '/videos',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan': typeof LifespanIndexRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/services'
+    | '/terms'
     | '/videos'
     | '/lifespan/$stageId'
     | '/lifespan/'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/services'
+    | '/terms'
     | '/videos'
     | '/lifespan/$stageId'
     | '/lifespan'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/partners'
     | '/privacy'
     | '/services'
+    | '/terms'
     | '/videos'
     | '/lifespan/$stageId'
     | '/lifespan/'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
   VideosRoute: typeof VideosRoute
   LifespanStageIdRoute: typeof LifespanStageIdRoute
   LifespanIndexRoute: typeof LifespanIndexRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/videos': {
       id: '/videos'
       path: '/videos'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
   VideosRoute: VideosRoute,
   LifespanStageIdRoute: LifespanStageIdRoute,
   LifespanIndexRoute: LifespanIndexRoute,

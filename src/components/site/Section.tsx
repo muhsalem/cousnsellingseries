@@ -66,3 +66,12 @@ export function PrivacyLink() {
     </a>
   );
 }
+
+/** Link to the terms of use; a new tab, like PrivacyLink. `hash` jumps to a section such as "refunds". */
+export function TermsLink({ hash, children = "شروط الاستخدام" }: { hash?: string; children?: ReactNode }) {
+  return (
+    <a href={hash ? `/terms#${hash}` : "/terms"} target="_blank" rel="noopener" className="font-medium text-primary underline underline-offset-4">
+      {children}
+    </a>
+  );
+}
