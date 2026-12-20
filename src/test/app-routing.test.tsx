@@ -30,3 +30,9 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("contact page", () => {
+  it("is linked from the navigation", () => {
+    expect(nav.some((n) => n.to === "/contact")).toBe(true);
+  });
+});

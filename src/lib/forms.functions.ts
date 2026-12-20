@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { programById } from "@/data/programs";
 import { bookPrice } from "@/data/store";
-import { bookingSchema, feedbackSchema, interestSchema, orderSchema } from "./forms.schema";
+import { bookingSchema, contactSchema, feedbackSchema, interestSchema, orderSchema } from "./forms.schema";
 
 export type SubmitResult = { ok: true } | { ok: false; reason: "duplicate" | "failed" };
 
@@ -95,6 +95,26 @@ export const submitFeedback = createServerFn({ method: "POST" })
     });
     if (error) {
       console.error("program feedback failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });
+
+export const submitContact = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => contactSchema.parse(d))
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    // A filled honeypot is a bot: answer as if saved, store nothing.
+    if (data.website) return { ok: true };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("contact_messages").insert({
+      kind: data.kind,
+      name: data.name,
+      email: data.email.toLowerCase(),
+      reference: data.reference ?? null,
+      message: data.message,
+    });
+    if (error) {
+      console.error("contact message failed", error.message);
       return { ok: false, reason: "failed" };
     }
     return { ok: true };

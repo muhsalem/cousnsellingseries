@@ -3,6 +3,7 @@ import { books, type BookId } from "@/data/books";
 import { programs } from "@/data/programs";
 import { AGREEMENT_ITEMS } from "@/data/feedback";
 import { bookPrice, governorates, MAX_PRINT_COPIES, type BookFormat } from "@/data/store";
+import { CONTACT_KINDS } from "@/data/site";
 
 export const roles = ["طالب", "ولي أمر", "معلم أو مرشد", "خريج", "غير ذلك"] as const;
 
@@ -99,6 +100,18 @@ export const feedbackSchema = z.object({
   distress: z.enum(["yes", "no"], { errorMap: () => ({ message: "يرجى اختيار إجابة." }) }),
   helped: optional(1000),
   improve: optional(1000),
+  consent: z.literal(true, { errorMap: () => ({ message: "الموافقة مطلوبة للمتابعة." }) }),
+  website: z.string().optional(),
+});
+
+/** A message or complaint from the contact page. `website` is a honeypot, as in the survey. */
+export const contactSchema = z.object({
+  kind: z.enum(CONTACT_KINDS.map((k) => k.id) as [string, ...string[]], { errorMap: () => ({ message: "يرجى اختيار نوع الرسالة." }) }),
+  name: z.string().trim().min(2, "يرجى كتابة الاسم.").max(100),
+  email,
+  reference: optional(150),
+  message: z.string().trim().min(10, "يرجى كتابة رسالتك (١٠ أحرف على الأقل).").max(3000, "الرسالة أطول من المسموح."),
+  adult,
   consent: z.literal(true, { errorMap: () => ({ message: "الموافقة مطلوبة للمتابعة." }) }),
   website: z.string().optional(),
 });

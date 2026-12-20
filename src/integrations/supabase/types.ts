@@ -66,6 +66,40 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          kind: string
+          message: string
+          name: string
+          reference: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          kind: string
+          message: string
+          name: string
+          reference?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          kind?: string
+          message?: string
+          name?: string
+          reference?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       interest_signups: {
         Row: {
           attendee_role: string

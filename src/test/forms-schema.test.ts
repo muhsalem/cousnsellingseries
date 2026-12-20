@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { books } from "@/data/books";
 import { programs } from "@/data/programs";
 import { bookPrices, orderableFormats } from "@/data/store";
-import { bookingSchema, feedbackSchema, interestSchema, orderSchema } from "@/lib/forms.schema";
+import { bookingSchema, contactSchema, feedbackSchema, interestSchema, orderSchema } from "@/lib/forms.schema";
 
 const booking = { programId: "self", fullName: "سارة أحمد", email: "sara@example.com", role: "طالب", adult: true, consent: true };
 
@@ -110,5 +110,33 @@ describe("post-program feedback rules", () => {
   });
   it("gives every program an outcome to rate before and after", () => {
     for (const p of programs) expect(p.outcome.length).toBeGreaterThan(5);
+  });
+});
+
+describe("contact and complaint rules", () => {
+  const full = {
+    kind: "complaint",
+    name: "سارة",
+    email: "s@example.com",
+    reference: "",
+    message: "لم يصلني رد على حجزي منذ أسبوع.",
+    adult: true,
+    consent: true,
+  };
+
+  it("accepts a complete message and drops an empty reference", () => {
+    const r = contactSchema.safeParse(full);
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.reference).toBeUndefined();
+  });
+
+  it("rejects an unknown message kind", () => {
+    expect(contactSchema.safeParse({ ...full, kind: "other" }).success).toBe(false);
+  });
+
+  it("needs a real message, an adult and consent", () => {
+    expect(contactSchema.safeParse({ ...full, message: "قصير" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...full, adult: false }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...full, consent: false }).success).toBe(false);
   });
 });
