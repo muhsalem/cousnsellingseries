@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
-import { CheckField, Field, PageHero, selectCls } from "@/components/site/Section";
+import { CheckField, Field, PageHero, PrivacyLink, selectCls } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AGREEMENT_ITEMS, AGREEMENT_SCALE, DISTRESS_GUIDANCE, DISTRESS_QUESTION, LEVEL_SCALE } from "@/data/feedback";
@@ -170,7 +170,7 @@ function FeedbackForm({ initialProgram }: { initialProgram?: string | undefined 
 
       <CheckField
         id="f-consent"
-        label="أوافق على استخدام إجاباتي، دون ما يدل على هويتي، لتحسين البرامج ونشر نتائج مجمّعة عنها."
+        label={<>أوافق على استخدام إجاباتي، دون ما يدل على هويتي، لتحسين البرامج ونشر نتائج مجمّعة عنها. انظر <PrivacyLink />.</>}
         checked={consent}
         onChange={(v) => { setConsent(v); setErrors(({ consent: _, ...rest }) => rest); }}
         error={errors["consent"]}

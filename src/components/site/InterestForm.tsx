@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fieldErrors, interestSchema, roles } from "@/lib/forms.schema";
 import { submitInterest } from "@/lib/forms.functions";
-import { CheckField, Field, SectionHead, selectCls } from "./Section";
+import { CheckField, Field, PrivacyLink, SectionHead, selectCls } from "./Section";
 
 interface Props {
   /** Section id, also the prefix of the field ids, so two forms can share a page. */
@@ -77,7 +77,7 @@ export function InterestForm({ id = "interest", eyebrow = "سجّل اهتمام
               </select>
             </Field>
             <CheckField id={`${id}-adult`} label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
-            <CheckField id={`${id}-consent`} label={consentText} checked={consent} onChange={setConsent} error={errors["consent"]} />
+            <CheckField id={`${id}-consent`} label={<>{consentText} انظر <PrivacyLink />.</>} checked={consent} onChange={setConsent} error={errors["consent"]} />
             {failed && <p role="alert" className="text-sm text-destructive">تعذّر الحفظ الآن. حاول مرة أخرى بعد قليل.</p>}
             <Button type="submit" className="w-full" size="lg" disabled={send.isPending}>
               {send.isPending ? "جارٍ الحفظ…" : "سجّل اهتمامي"}
