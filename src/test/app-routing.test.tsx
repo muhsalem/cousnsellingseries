@@ -36,3 +36,10 @@ describe("contact page", () => {
     expect(nav.some((n) => n.to === "/contact")).toBe(true);
   });
 });
+
+describe("privacy policy", () => {
+  it("has a route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(Object.keys(router.routesByPath)).toContain("/privacy");
+  });
+});

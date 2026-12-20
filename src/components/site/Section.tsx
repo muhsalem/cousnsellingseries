@@ -57,3 +57,12 @@ export function CheckField({ id, label, checked, onChange, error }: { id: string
 
 export const selectCls =
   "h-10 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring";
+
+/** Link to the privacy policy for consent labels. Opens a new tab so a half-filled form is not lost. */
+export function PrivacyLink() {
+  return (
+    <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-primary underline underline-offset-4">
+      سياسة الخصوصية
+    </a>
+  );
+}

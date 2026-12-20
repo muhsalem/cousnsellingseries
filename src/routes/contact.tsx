@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, LifeBuoy } from "lucide-react";
-import { CheckField, Field, PageHero, SectionHead, selectCls } from "@/components/site/Section";
+import { CheckField, Field, PageHero, PrivacyLink, SectionHead, selectCls } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -172,7 +172,7 @@ function ContactForm({ initialKind }: { initialKind?: ContactKind | undefined })
       <CheckField id="c-adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={(v) => { setAdult(v); clear("adult"); }} error={errors["adult"]} />
       <CheckField
         id="c-consent"
-        label="أوافق على استخدام بياناتي للرد على هذه الرسالة ومتابعتها فقط."
+        label={<>أوافق على استخدام بياناتي للرد على هذه الرسالة ومتابعتها فقط. انظر <PrivacyLink />.</>}
         checked={consent}
         onChange={(v) => { setConsent(v); clear("consent"); }}
         error={errors["consent"]}
