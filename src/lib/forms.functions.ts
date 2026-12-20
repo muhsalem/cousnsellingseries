@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { programById } from "@/data/programs";
 import { bookPrice } from "@/data/store";
-import { bookingSchema, interestSchema, orderSchema } from "./forms.schema";
+import { bookingSchema, feedbackSchema, interestSchema, orderSchema } from "./forms.schema";
 
 export type SubmitResult = { ok: true } | { ok: false; reason: "duplicate" | "failed" };
 
@@ -69,6 +69,32 @@ export const submitOrder = createServerFn({ method: "POST" })
     });
     if (error) {
       console.error("book order failed", error.message);
+      return { ok: false, reason: "failed" };
+    }
+    return { ok: true };
+  });
+
+export const submitFeedback = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => feedbackSchema.parse(d))
+  .handler(async ({ data }): Promise<SubmitResult> => {
+    // A filled honeypot is a bot: answer as if saved, store nothing.
+    if (data.website) return { ok: true };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("program_feedback").insert({
+      program_id: data.programId,
+      clarity: data.clarity,
+      usefulness: data.usefulness,
+      facilitator: data.facilitator,
+      safety: data.safety,
+      recommend: data.recommend,
+      outcome_before: data.outcomeBefore,
+      outcome_after: data.outcomeAfter,
+      unmet_distress: data.distress === "yes",
+      helped: data.helped ?? null,
+      improve: data.improve ?? null,
+    });
+    if (error) {
+      console.error("program feedback failed", error.message);
       return { ok: false, reason: "failed" };
     }
     return { ok: true };

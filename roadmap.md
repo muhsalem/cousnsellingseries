@@ -16,6 +16,8 @@
 - [ ] Apply migration 0001_create_book_orders to the hosted database before opening orders
 - [ ] Publish terms of use and refund policy, then set book prices in src/data/store.ts — waiting on the owner
 - [ ] Recorded program videos, hosting and price — waiting on the owner
+- [x] Anonymous post-program survey at /feedback (ratings, retrospective before/after on each program's outcome, unmet-distress check)
+- [ ] Apply migration 0002_create_program_feedback, and send /feedback?program=<id> to participants after each cohort's last session
 - [ ] Member accounts and membership levels
 - [ ] Counseling session booking and payments
 - [ ] Video library and live events

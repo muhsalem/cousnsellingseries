@@ -90,6 +90,9 @@ function Academy() {
           <p className="mx-auto mt-10 max-w-2xl rounded-lg bg-muted p-5 text-center text-sm text-muted-foreground">
             البرامج تثقيفية إرشادية وليست علاجًا نفسيًا، وما يُمنح عنها شهادة حضور لا ترخيص لمزاولة المهنة.
           </p>
+          <p className="mt-4 text-center text-sm">
+            أتممت أحد البرامج؟ <Link to="/feedback" className="font-medium text-primary underline underline-offset-4">قيّم البرنامج</Link> في استبيان قصير مجهول الهوية.
+          </p>
         </div>
       </section>
       <section id="group-rules" className="section scroll-mt-20 bg-secondary/60">

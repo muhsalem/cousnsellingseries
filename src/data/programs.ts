@@ -6,17 +6,19 @@ export interface Program {
   cohortStart: string; // ISO date of the next cohort
   weeks: number;
   forWho: string;
+  /** What a participant should gain; the feedback survey asks about it before and after. */
+  outcome: string;
 }
 
-const meta: Record<BookId, { cohortStart: string; forWho: string }> = {
-  self: { cohortStart: "2027-01-09", forWho: "لكل من يريد صورة أوضح عن قيمه واهتماماته ونقاط قوته." },
-  learning: { cohortStart: "2027-01-16", forWho: "للطلاب والمتعلمين الذين يريدون مذاكرة أكثر فاعلية." },
-  major: { cohortStart: "2027-01-23", forWho: "لطلاب المرحلة الثانوية وأولياء أمورهم قبل قرار التخصص." },
-  career: { cohortStart: "2027-01-30", forWho: "للخريجين ولمن يفكر في تغيير مساره المهني." },
-  marriage: { cohortStart: "2027-02-13", forWho: "للمقبلين على الزواج وللأزواج." },
-  parenting: { cohortStart: "2027-02-20", forWho: "للآباء والأمهات والمربين." },
-  emotional: { cohortStart: "2027-02-06", forWho: "لمن يريد فهم مشاعره والتعامل معها بوعي." },
-  lifespan: { cohortStart: "", forWho: "للأفراد والأسر والمربين المهتمين بفهم النمو واحتياجات المراحل العمرية. البرنامج ومواعيده قيد الإعداد." },
+const meta: Record<BookId, { cohortStart: string; forWho: string; outcome: string }> = {
+  self: { cohortStart: "2027-01-09", forWho: "لكل من يريد صورة أوضح عن قيمه واهتماماته ونقاط قوته.", outcome: "وضوح صورتك عن قيمك واهتماماتك ونقاط قوتك" },
+  learning: { cohortStart: "2027-01-16", forWho: "للطلاب والمتعلمين الذين يريدون مذاكرة أكثر فاعلية.", outcome: "قدرتك على تنظيم مذاكرتك والتعلّم بفاعلية" },
+  major: { cohortStart: "2027-01-23", forWho: "لطلاب المرحلة الثانوية وأولياء أمورهم قبل قرار التخصص.", outcome: "استعدادك لاختيار تخصص دراسي عن وعي" },
+  career: { cohortStart: "2027-01-30", forWho: "للخريجين ولمن يفكر في تغيير مساره المهني.", outcome: "وضوح خطتك لمسارك المهني" },
+  marriage: { cohortStart: "2027-02-13", forWho: "للمقبلين على الزواج وللأزواج.", outcome: "مهارات التواصل وإدارة الخلاف في علاقتك الزوجية" },
+  parenting: { cohortStart: "2027-02-20", forWho: "للآباء والأمهات والمربين.", outcome: "ثقتك بأساليبك في تربية أبنائك" },
+  emotional: { cohortStart: "2027-02-06", forWho: "لمن يريد فهم مشاعره والتعامل معها بوعي.", outcome: "فهمك لمشاعرك وقدرتك على التعامل معها" },
+  lifespan: { cohortStart: "", forWho: "للأفراد والأسر والمربين المهتمين بفهم النمو واحتياجات المراحل العمرية. البرنامج ومواعيده قيد الإعداد.", outcome: "فهمك لاحتياجات المراحل العمرية" },
 };
 
 export const PROGRAM_FORMAT = "عبر الإنترنت · لقاء أسبوعي جماعي مدته ٩٠ دقيقة · مجانًا";

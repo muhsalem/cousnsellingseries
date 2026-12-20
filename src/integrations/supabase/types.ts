@@ -94,6 +94,55 @@ export type Database = {
         }
         Relationships: []
       }
+      program_feedback: {
+        Row: {
+          clarity: number
+          created_at: string
+          facilitator: number
+          helped: string | null
+          id: string
+          improve: string | null
+          outcome_after: number
+          outcome_before: number
+          program_id: string
+          recommend: number
+          safety: number
+          unmet_distress: boolean
+          usefulness: number
+        }
+        ComputedFields: never
+        Insert: {
+          clarity: number
+          created_at?: string
+          facilitator: number
+          helped?: string | null
+          id?: string
+          improve?: string | null
+          outcome_after: number
+          outcome_before: number
+          program_id: string
+          recommend: number
+          safety: number
+          unmet_distress: boolean
+          usefulness: number
+        }
+        Update: {
+          clarity?: number
+          created_at?: string
+          facilitator?: number
+          helped?: string | null
+          id?: string
+          improve?: string | null
+          outcome_after?: number
+          outcome_before?: number
+          program_id?: string
+          recommend?: number
+          safety?: number
+          unmet_distress?: boolean
+          usefulness?: number
+        }
+        Relationships: []
+      }
       program_bookings: {
         Row: {
           attendee_role: string
