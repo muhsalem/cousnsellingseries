@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { books } from "@/data/books";
 import { programs } from "@/data/programs";
 import { bookPrices, orderableFormats } from "@/data/store";
-import { bookingSchema, interestSchema, orderSchema } from "@/lib/forms.schema";
+import { bookingSchema, feedbackSchema, interestSchema, orderSchema } from "@/lib/forms.schema";
 
 const booking = { programId: "self", fullName: "سارة أحمد", email: "sara@example.com", role: "طالب", adult: true, consent: true };
 
@@ -80,5 +80,35 @@ describe("book order rules", () => {
     bookPrices.self.digital = 100;
     expect(orderSchema.safeParse({ ...digital, adult: false }).success).toBe(false);
     expect(orderSchema.safeParse({ ...digital, consent: false }).success).toBe(false);
+  });
+});
+
+describe("post-program feedback rules", () => {
+  const full = {
+    programId: "self",
+    clarity: 4, usefulness: 5, facilitator: 4, safety: 5, recommend: 5,
+    outcomeBefore: 2, outcomeAfter: 4,
+    distress: "no",
+    consent: true,
+  };
+
+  it("accepts a complete anonymous answer and asks for no name or email", () => {
+    const parsed = feedbackSchema.safeParse(full);
+    expect(parsed.success).toBe(true);
+    expect(Object.keys(feedbackSchema.shape)).not.toEqual(expect.arrayContaining(["email"]));
+    expect(Object.keys(feedbackSchema.shape)).not.toContain("fullName");
+  });
+  it("needs every rating within 1-5, the distress answer and consent", () => {
+    expect(feedbackSchema.safeParse({ ...full, clarity: 0 }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...full, outcomeAfter: 6 }).success).toBe(false);
+    const { distress: _, ...noDistress } = full;
+    expect(feedbackSchema.safeParse(noDistress).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...full, consent: false }).success).toBe(false);
+  });
+  it("only surveys programs that have run", () => {
+    expect(feedbackSchema.safeParse({ ...full, programId: "lifespan" }).success).toBe(false);
+  });
+  it("gives every program an outcome to rate before and after", () => {
+    for (const p of programs) expect(p.outcome.length).toBeGreaterThan(5);
   });
 });

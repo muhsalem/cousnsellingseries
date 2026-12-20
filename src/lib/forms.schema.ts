@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { books, type BookId } from "@/data/books";
 import { programs } from "@/data/programs";
+import { AGREEMENT_ITEMS } from "@/data/feedback";
 import { bookPrice, governorates, MAX_PRINT_COPIES, type BookFormat } from "@/data/store";
 
 export const roles = ["طالب", "ولي أمر", "معلم أو مرشد", "خريج", "غير ذلك"] as const;
@@ -86,6 +87,21 @@ export function orderRuleErrors(o: { bookId: string; format: string; quantity: u
   if (!filled(o.address, 8)) out["address"] = "يرجى كتابة العنوان بالتفصيل.";
   return out;
 }
+
+const rating = z.coerce.number({ invalid_type_error: "يرجى اختيار إجابة." }).int().min(1, "يرجى اختيار إجابة.").max(5, "يرجى اختيار إجابة.");
+
+/** The anonymous post-program survey. `website` is a honeypot: people leave it empty, bots fill it. */
+export const feedbackSchema = z.object({
+  programId: z.string().refine((id) => programs.some((p) => p.id === id && !!p.cohortStart), "يرجى اختيار البرنامج."),
+  ...(Object.fromEntries(AGREEMENT_ITEMS.map((i) => [i.id, rating])) as Record<(typeof AGREEMENT_ITEMS)[number]["id"], typeof rating>),
+  outcomeBefore: rating,
+  outcomeAfter: rating,
+  distress: z.enum(["yes", "no"], { errorMap: () => ({ message: "يرجى اختيار إجابة." }) }),
+  helped: optional(1000),
+  improve: optional(1000),
+  consent: z.literal(true, { errorMap: () => ({ message: "الموافقة مطلوبة للمتابعة." }) }),
+  website: z.string().optional(),
+});
 
 /** First error message per field, for showing under inputs. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
