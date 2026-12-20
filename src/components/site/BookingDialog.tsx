@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { PROGRAM_FORMAT, type Program } from "@/data/programs";
+import { PROGRAM_FORMAT, SCREENING, type Program } from "@/data/programs";
 import { formatDateAr, NO_SENSITIVE_DATA } from "@/data/site";
 import { bookingSchema, fieldErrors, roles } from "@/lib/forms.schema";
 import { submitBooking } from "@/lib/forms.functions";
@@ -26,6 +26,7 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [screen, setScreen] = useState<Partial<Record<keyof typeof SCREENING, "yes" | "no">>>({});
   const [problem, setProblem] = useState<string | null>(null);
   const send = useMutation({ mutationFn: useServerFn(submitBooking) });
   const done = send.data?.ok === true;
@@ -44,7 +45,10 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
       consent,
     });
     setProblem(null);
-    if (!parsed.success) return setErrors(fieldErrors(parsed.error));
+    // The screening answers stay in the browser; they only have to be given.
+    const screenErrors: Record<string, string> = {};
+    for (const k of Object.keys(SCREENING) as (keyof typeof SCREENING)[]) if (!screen[k]) screenErrors[`screen-${k}`] = "يرجى الإجابة.";
+    if (!parsed.success || Object.keys(screenErrors).length) return setErrors({ ...screenErrors, ...(parsed.success ? {} : fieldErrors(parsed.error)) });
     setErrors({});
     const failed = "تعذّر حفظ الحجز الآن. حاول مرة أخرى بعد قليل.";
     send.mutate(
@@ -97,10 +101,32 @@ function BookingForm({ program, onClose }: { program: Program; onClose: () => vo
             <Textarea id="notes" name="notes" rows={3} maxLength={500} aria-describedby="notes-hint" />
             <p id="notes-hint" className="text-xs text-muted-foreground">{NO_SENSITIVE_DATA}</p>
           </Field>
+          <fieldset className="space-y-4 rounded-lg border border-border p-4">
+            <legend className="px-1 text-sm font-medium">قبل الانضمام إلى مجموعة</legend>
+            <p className="text-xs text-muted-foreground">سؤالان لتوجيهك فقط: لا تُرسل إجابتك ولا تُحفظ.</p>
+            {(Object.keys(SCREENING) as (keyof typeof SCREENING)[]).map((k) => (
+              <div key={k} role="radiogroup" aria-labelledby={`screen-${k}-q`} aria-describedby={`screen-${k}-err`}>
+                <p id={`screen-${k}-q`} className="text-sm leading-7">{SCREENING[k].question}</p>
+                <div className="mt-2 flex gap-2">
+                  {(["yes", "no"] as const).map((v) => (
+                    <label key={v} className="cursor-pointer rounded-full border border-border px-4 py-1 text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring">
+                      <input type="radio" name={`screen-${k}`} value={v} className="sr-only" checked={screen[k] === v} onChange={() => {
+                        setScreen((s) => ({ ...s, [k]: v }));
+                        setErrors(({ [`screen-${k}`]: _, ...rest }) => rest);
+                      }} />
+                      {v === "yes" ? "نعم" : "لا"}
+                    </label>
+                  ))}
+                </div>
+                {errors[`screen-${k}`] && <p id={`screen-${k}-err`} className="mt-1 text-sm text-destructive">{errors[`screen-${k}`]}</p>}
+                {screen[k] === "yes" && <p role="note" className="mt-2 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">{SCREENING[k].yes}</p>}
+              </div>
+            ))}
+          </fieldset>
           <CheckField id="b-adult" label="عمري ١٨ سنة أو أكثر." checked={adult} onChange={setAdult} error={errors["adult"]} />
           <CheckField
             id="b-consent"
-            label="أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وأوافق على استخدام بياناتي للتواصل بشأن الحجز فقط."
+            label="أفهم أن البرنامج تثقيفي إرشادي وليس علاجًا نفسيًا، وألتزم بقواعد اللقاءات الجماعية ومنها الحفاظ على سرية ما يشاركه الآخرون، وأوافق على استخدام بياناتي للتواصل بشأن الحجز فقط."
             checked={consent}
             onChange={setConsent}
             error={errors["consent"]}

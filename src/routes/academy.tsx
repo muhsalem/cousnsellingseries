@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CalendarDays, Check, PlayCircle, Radio } from "lucide-react";
 import { books } from "@/data/books";
-import { PROGRAM_FORMAT, programs, type Program } from "@/data/programs";
+import { GROUP_RULES, PROGRAM_FORMAT, programs, type Program } from "@/data/programs";
 import { ORG, formatDateAr, practitionerPrograms } from "@/data/site";
 import { RECORDED_PROGRAMS_STATUS } from "@/data/store";
 import { BookCover } from "@/components/BookCover";
@@ -90,6 +90,19 @@ function Academy() {
           <p className="mx-auto mt-10 max-w-2xl rounded-lg bg-muted p-5 text-center text-sm text-muted-foreground">
             البرامج تثقيفية إرشادية وليست علاجًا نفسيًا، وما يُمنح عنها شهادة حضور لا ترخيص لمزاولة المهنة.
           </p>
+        </div>
+      </section>
+      <section id="group-rules" className="section scroll-mt-20 bg-secondary/60">
+        <div className="mx-auto max-w-5xl px-5">
+          <SectionHead eyebrow="قبل أن تنضم" title="قواعد اللقاءات الجماعية" text="قواعد تحمي المشاركين وتجعل المجموعة مكانًا آمنًا للتعلّم. يوافق عليها كل من يحجز مقعدًا." />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GROUP_RULES.map((r) => (
+              <li key={r.title} className="rounded-xl bg-card p-6 shadow-soft">
+                <h3 className="font-bold text-primary">{r.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{r.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <InterestForm
