@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { name: "description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { name: "description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:title", content: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { property: "og:description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية يمكن حجزها." },
+      { property: "og:description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية يمكن حجزها." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -94,11 +94,11 @@ function Cohorts() {
   return (
     <section className="section">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionHead eyebrow="الأكاديمية" title="الدورات القادمة" text="دورات البرامج المتاحة للحجز؛ برنامج مراحل العمر ومواعيده قيد الإعداد." />
+        <SectionHead eyebrow="المنصة التعليمية" title="الدورات القادمة" text="دورات البرامج المتاحة للحجز؛ برنامج مراحل العمر ومواعيده قيد الإعداد." />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {next.map((p) => (
             <Link key={p.id} to="/academy" hash={`program-${p.id}`} className="rounded-xl border border-border bg-card p-7 shadow-soft transition-colors hover:border-gold">
-              <p className="flex items-center gap-2 text-sm text-sage"><CalendarDays className="h-4 w-4" aria-hidden /> تبدأ {formatDateAr(p.cohortStart)}</p>
+              <p className="flex items-center gap-2 text-sm text-gold-deep"><CalendarDays className="h-4 w-4" aria-hidden /> تبدأ {formatDateAr(p.cohortStart)}</p>
               <h3 className="mt-3 text-xl font-bold text-primary">{p.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.forWho}</p>
             </Link>
@@ -114,7 +114,7 @@ function Cohorts() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-primary text-primary-foreground">
+    <section id="top" className="relative overflow-hidden surface-brand">
       <svg aria-hidden className="absolute inset-0 h-full w-full opacity-[0.07]" preserveAspectRatio="none">
         <defs>
           <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -134,7 +134,7 @@ function Hero() {
             <span className="text-gold">اختر مستقبلك.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg text-ivory/80">
-            خدمات إرشادية، ومكتبة من ثمانية كتب، وأكاديمية ببرامج تطبيقية؛ لتفهم ذاتك، وتتعلّم بفاعلية، وتختار تخصصك ومهنتك، وتبني علاقات أسرية قائمة على الوعي.
+            خدمات إرشادية، ومكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية؛ لتفهم ذاتك، وتتعلّم بفاعلية، وتختار تخصصك ومهنتك، وتبني علاقات أسرية قائمة على الوعي.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="gold" size="lg">
@@ -212,7 +212,7 @@ function Quiz({ onOpen }: { onOpen: (b: Book) => void }) {
 
 function FinalCta() {
   return (
-    <section className="bg-primary py-20 text-center text-primary-foreground">
+    <section className="surface-brand py-20 text-center">
       <div className="mx-auto max-w-2xl px-5">
         <BookOpen className="mx-auto h-8 w-8 text-gold" aria-hidden />
         <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">كل اختيار واعٍ يبدأ بسؤال جيد.</h2>

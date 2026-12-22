@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Sprout } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { nav, ORG } from "@/data/site";
+import { BrandMark } from "./BrandMark";
 
 export function SiteHeader() {
   const [menu, setMenu] = useState(false);
@@ -11,9 +12,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-lg font-extrabold text-primary">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-gold">
-            <Sprout className="h-4 w-4" aria-hidden />
-          </span>
+          <BrandMark />
           {ORG.shortName}
         </Link>
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-5 text-sm xl:flex">
@@ -22,7 +21,7 @@ export function SiteHeader() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: true }}
-              activeProps={{ className: "font-semibold text-primary" }}
+              activeProps={{ className: "font-semibold text-primary underline decoration-gold decoration-2 underline-offset-8" }}
               className="whitespace-nowrap text-ink/80 transition-colors hover:text-primary focus-visible:text-primary"
             >
               {n.label}

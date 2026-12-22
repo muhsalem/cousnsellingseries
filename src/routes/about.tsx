@@ -37,7 +37,7 @@ function About() {
           </ol>
         </div>
       </section>
-      <section id="author" className="section bg-primary text-primary-foreground">
+      <section id="author" className="section surface-brand">
         <div className="mx-auto max-w-3xl px-5 text-center">
           <p className="eyebrow">المؤلف</p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{ORG.author}</h2>

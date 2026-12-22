@@ -23,7 +23,7 @@ export function BookDialog({ book, onClose, onOrder }: { book: Book | null; onCl
                 <p>{book.description}</p>
                 {book.id === "lifespan" && (
                   <p className="mt-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">
-                    «{book.title}» كتاب في المكتبة وبرنامج إرشادي في الأكاديمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                    «{book.title}» كتاب في المكتبة وبرنامج إرشادي في المنصة التعليمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
                   </p>
                 )}
                 <h4 className="mt-5 font-bold text-primary">المحاور</h4>
@@ -37,7 +37,7 @@ export function BookDialog({ book, onClose, onOrder }: { book: Book | null; onCl
                 <div className="mt-6 flex flex-wrap gap-2">
                   {onOrder && orderableFormats(book.id).length > 0 && <Button onClick={() => onOrder(book)}>اطلب الكتاب</Button>}
                   <Button asChild onClick={onClose}>
-                    <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "انتقل إلى البرنامج في الأكاديمية" : "احجز برنامج الكتاب"}</Link>
+                    <Link to="/academy" hash={`program-${book.id}`}>{book.id === "lifespan" ? "انتقل إلى البرنامج في المنصة التعليمية" : "احجز برنامج الكتاب"}</Link>
                   </Button>
                   <Button asChild variant="outline" onClick={onClose}>
                     <Link to="/library" hash="interest">سجّل اهتمامك بالكتاب</Link>

@@ -121,7 +121,7 @@ function Books({ onOpen, onOrder }: { onOpen: (b: Book) => void; onOrder: (b: Bo
                 <p className="mt-4 text-ink/85">{b.description}</p>
                 {b.id === "lifespan" && (
                   <p className="mt-4 rounded-lg bg-secondary p-4 text-sm text-secondary-foreground">
-                    «{b.title}» كتاب في المكتبة وبرنامج إرشادي في الأكاديمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                    «{b.title}» كتاب في المكتبة وبرنامج إرشادي في المنصة التعليمية يحمل العنوان نفسه. كلاهما قيد الإعداد.
                   </p>
                 )}
                 <ul className="mt-5 flex flex-wrap gap-2">
@@ -144,7 +144,7 @@ function Books({ onOpen, onOrder }: { onOpen: (b: Book) => void; onOrder: (b: Bo
                 </Button>
                 {b.id === "lifespan" && (
                   <Button asChild>
-                    <Link to="/academy" hash={`program-${b.id}`}>انتقل إلى البرنامج في الأكاديمية <ArrowLeft aria-hidden /></Link>
+                    <Link to="/academy" hash={`program-${b.id}`}>انتقل إلى البرنامج في المنصة التعليمية <ArrowLeft aria-hidden /></Link>
                   </Button>
                 )}
                 </div>
@@ -217,7 +217,7 @@ function Features() {
             </li>
           ))}
         </ul>
-        <div className="mt-16 grid gap-8 rounded-2xl bg-primary p-8 text-primary-foreground md:grid-cols-[1fr_1.4fr] md:p-12">
+        <div className="mt-16 grid gap-8 rounded-2xl surface-brand p-8 md:grid-cols-[1fr_1.4fr] md:p-12">
           <div>
             <Lightbulb className="h-7 w-7 text-gold" aria-hidden />
             <h3 className="mt-3 text-2xl font-extrabold">من المعرفة إلى التطبيق</h3>

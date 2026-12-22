@@ -22,6 +22,11 @@ describe("App routing", () => {
     expect(iac?.kind).toBe("membership");
     expect(iac?.status).toBe("target");
   });
+  it("presents the academy as the learning platform and folds the video centre into it", () => {
+    expect(nav.find((item) => item.to === "/academy")?.label).toBe("المنصة التعليمية");
+    expect(nav.map((item) => item.to as string)).not.toContain("/videos");
+    expect(pillars.map((item) => item.to as string)).not.toContain("/videos");
+  });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

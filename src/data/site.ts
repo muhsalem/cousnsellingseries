@@ -14,9 +14,8 @@ export const nav = [
   { to: "/", label: "الرئيسية" },
   { to: "/services", label: "الخدمات الإرشادية" },
   { to: "/library", label: "المكتبة" },
-  { to: "/academy", label: "الأكاديمية" },
+  { to: "/academy", label: "المنصة التعليمية" },
   { to: "/events", label: "الفعاليات المباشرة" },
-  { to: "/videos", label: "الفيديو" },
   { to: "/partners", label: "الشراكات والاعتمادات" },
   { to: "/about", label: "عن المركز" },
   { to: "/contact", label: "تواصل معنا" },
@@ -25,9 +24,8 @@ export const nav = [
 export const pillars: { to: (typeof nav)[number]["to"]; title: string; text: string; status: Status }[] = [
   { to: "/services", title: "الخدمات الإرشادية", text: "عشرة مجالات إرشادية: نفسي، أسري، تربوي، مهني، وغيرها، بحدود مهنية واضحة.", status: "preparing" },
   { to: "/library", title: "المكتبة الرقمية", text: "سلسلة الإرشاد في ثمانية كتب، ومنها الإرشاد والنمو الإنساني عبر مراحل العمر، وتتبعها الأدلة والملخصات العلمية.", status: "available" },
-  { to: "/academy", title: "الأكاديمية", text: "برنامج إرشادي تطبيقي لكل كتاب، مع حجز مقعد في الدورة القادمة.", status: "available" },
+  { to: "/academy", title: "المنصة التعليمية", text: "برنامج إرشادي تطبيقي لكل كتاب مع حجز مقعد في الدورة القادمة، ومكتبة فيديو تعليمية قيد الإعداد.", status: "available" },
   { to: "/events", title: "الفعاليات المباشرة", text: "محاضرات وندوات وورش عمل مباشرة مع تسجيل مسبق.", status: "preparing" },
-  { to: "/videos", title: "مركز الفيديو", text: "محاضرات وشروحات وسلاسل تعليمية مصنّفة حسب التخصص.", status: "preparing" },
   { to: "/partners", title: "الشراكات والاعتمادات", text: "الاعتمادات التي يسعى إليها المركز، وأنواع الشراكات المستهدفة، واقتراح شراكة.", status: "preparing" },
   { to: "/about", title: "عن المركز", text: "الرؤية، والوحدات التسع، والمؤلف، والميثاق الأخلاقي.", status: "available" },
 ];
@@ -37,7 +35,7 @@ export const centers = [
   { title: "وحدة الإرشاد التربوي والأكاديمي", text: "تحسين التعلّم واختيار المسار الدراسي." },
   { title: "وحدة الإرشاد المهني والوظيفي", text: "استكشاف المهن والتخطيط للمسار المهني." },
   { title: "وحدة الإرشاد الأسري", text: "الإرشاد الزواجي والوالدي وبناء علاقات أسرية سوية." },
-  { title: "الأكاديمية التعليمية والتدريبية", text: "برامج تثقيفية للجمهور وبرامج تأهيل للممارسين." },
+  { title: "المنصة التعليمية والتدريبية", text: "برامج تثقيفية للجمهور، ومكتبة فيديو، وبرامج تأهيل للممارسين." },
   { title: "المكتبة الرقمية", text: "كتب وأدلة وملخصات علمية." },
   { title: "وحدة الإنتاج الإعلامي والتوعوي", text: "فيديوهات ومواد توعوية مبسطة." },
   { title: "وحدة البحوث والدراسات", text: "مراجعات علمية وممارسات مبنية على الأدلة." },
@@ -122,7 +120,7 @@ export const principles = [
 ];
 
 export const phases = [
-  { title: "موقع المركز والمكتبة وحجز برامج الأكاديمية", status: "available" as Status },
+  { title: "موقع المركز والمكتبة وحجز برامج المنصة التعليمية", status: "available" as Status },
   { title: "حسابات الأعضاء ومستويات العضوية", status: "preparing" as Status },
   { title: "حجز الجلسات الإرشادية والدفع الإلكتروني", status: "preparing" as Status },
   { title: "مكتبة الفيديو والفعاليات المباشرة", status: "preparing" as Status },
@@ -146,7 +144,7 @@ export const accreditations: { id: string; title: string; latin?: string; text: 
     status: "target",
     kind: "membership",
   },
-  { id: "programs", title: "اعتماد البرامج التدريبية", text: "الجهات المعتمِدة لبرامج الأكاديمية وشهاداتها تُنشر هنا عند توفرها.", status: "preparing" },
+  { id: "programs", title: "اعتماد البرامج التدريبية", text: "الجهات المعتمِدة لبرامج المنصة التعليمية وشهاداتها تُنشر هنا عند توفرها.", status: "preparing" },
   { id: "counselors", title: "مؤهلات المرشدين وتراخيصهم", text: "مؤهلات كل مرشد وترخيصه تُنشر مع ملفه قبل فتح حجز الجلسات.", status: "preparing" },
   { id: "review", title: "المراجعة العلمية للمحتوى", text: "أسماء المراجعين العلميين للكتب والبرامج تُنشر بعد اكتمال المراجعة.", status: "preparing" },
 ];

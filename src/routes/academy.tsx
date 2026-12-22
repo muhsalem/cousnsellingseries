@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CalendarDays, Check, PlayCircle, Radio } from "lucide-react";
 import { books } from "@/data/books";
 import { GROUP_RULES, PROGRAM_FORMAT, programs, type Program } from "@/data/programs";
-import { ORG, formatDateAr, practitionerPrograms } from "@/data/site";
+import { ORG, formatDateAr, practitionerPrograms, videoKinds } from "@/data/site";
 import { RECORDED_PROGRAMS_STATUS } from "@/data/store";
 import { BookCover } from "@/components/BookCover";
 import { BookingDialog } from "@/components/site/BookingDialog";
@@ -11,8 +11,8 @@ import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 
-const TITLE = `الأكاديمية | ${ORG.name}`;
-const DESC = "برنامج إرشادي تطبيقي لكل كتاب من سلسلة الإرشاد: حجز مقعد في الدورة المباشرة القادمة عبر الإنترنت، ونسخ مسجّلة قيد الإعداد.";
+const TITLE = `المنصة التعليمية | ${ORG.name}`;
+const DESC = "المنصة التعليمية لمركز سوية: برنامج إرشادي تطبيقي لكل كتاب مع حجز مقعد في الدورة المباشرة القادمة، ومكتبة فيديو تعليمية قيد الإعداد.";
 
 export const Route = createFileRoute("/academy")({
   head: () => ({
@@ -33,11 +33,15 @@ function Academy() {
   return (
     <>
       <PageHero
-        eyebrow="الأكاديمية التعليمية والتدريبية"
-        title="برنامج إرشادي لكل كتاب"
-        text="برامج تثقيفية تطبيقية للجمهور تحوّل محاور كل كتاب إلى لقاءات وتمارين. احجز مقعدك في الدورة المباشرة القادمة، أو سجّل اهتمامك بالنسخة المسجّلة."
-      />
-      <section className="section">
+        eyebrow="المنصة التعليمية"
+        title="برامج إرشادية ومكتبة فيديو في مكان واحد"
+        text="برامج تثقيفية تطبيقية للجمهور تحوّل محاور كل كتاب إلى لقاءات وتمارين، ومعها مكتبة الفيديو التعليمية. احجز مقعدك في الدورة المباشرة القادمة، أو سجّل اهتمامك بما هو قيد الإعداد."
+      >
+        <Button asChild variant="gold"><Link to="/academy" hash="programs">البرامج الإرشادية</Link></Button>
+        <Button asChild variant="ivoryOutline"><Link to="/academy" hash="videos">مكتبة الفيديو</Link></Button>
+        <Button asChild variant="ivoryOutline"><Link to="/academy" hash="practitioners-programs">برامج الممارسين</Link></Button>
+      </PageHero>
+      <section id="programs" className="section scroll-mt-20">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHead eyebrow="برامج الجمهور" title="ثمانية برامج إرشادية" text={`البرامج ذات المواعيد المعلنة: ${PROGRAM_FORMAT}. برنامج مراحل العمر قيد الإعداد.`} />
           <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -51,11 +55,11 @@ function Academy() {
                     <h3 className="text-xl font-bold text-primary">{p.title}</h3>
                     {p.id === "lifespan" && (
                       <p className="mt-3 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">
-                        «{p.title}» برنامج إرشادي في الأكاديمية وكتاب في المكتبة يحمل العنوان نفسه. كلاهما قيد الإعداد.
+                        «{p.title}» برنامج إرشادي في المنصة التعليمية وكتاب في المكتبة يحمل العنوان نفسه. كلاهما قيد الإعداد.
                       </p>
                     )}
                     <p className="mt-1 text-sm text-muted-foreground">{p.forWho}</p>
-                    {p.cohortStart ? <p className="mt-3 flex items-center gap-2 text-sm font-medium text-sage">
+                    {p.cohortStart ? <p className="mt-3 flex items-center gap-2 text-sm font-medium text-gold-deep">
                       <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
                       الدورة القادمة: {formatDateAr(p.cohortStart)} · {p.weeks.toLocaleString("ar-EG")} أسابيع
                     </p> : <div className="mt-3"><StatusBadge status="preparing" /><p className="mt-2 text-sm text-muted-foreground">لم تُحدَّد مواعيد الدورة أو مدتها أو طريقة تقديمها بعد. الحجز غير مفتوح.</p></div>}
@@ -114,7 +118,21 @@ function Academy() {
         title="أبلغني عند توفر النسخة المسجّلة"
         topics={programs.filter((p) => p.cohortStart).map((p) => ({ value: `recorded-${p.id}`, label: p.title }))}
       />
-      <section className="section bg-card">
+      <section id="videos" className="section scroll-mt-20">
+        <div className="mx-auto max-w-4xl px-5">
+          <SectionHead eyebrow="مكتبة الفيديو" title="تعلّم بالمشاهدة" text="مكتبة فيديو مصنّفة حسب التخصص مع بحث ومتابعة للمشاهدة ونصوص مكتوبة. لم تُنشر فيديوهات بعد." />
+          <div className="mt-6 text-center"><StatusBadge status="preparing" /></div>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+            {videoKinds.map((x) => (
+              <li key={x} className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 text-primary">
+                <PlayCircle className="h-5 w-5 shrink-0 text-gold-deep" aria-hidden />{x}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <InterestForm id="videos-interest" eyebrow="مكتبة الفيديو" title="أبلغني عند نشر أول فيديو" topic="videos" />
+      <section id="practitioners-programs" className="section scroll-mt-20 bg-card">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHead eyebrow="برامج تأهيل الممارسين" title="تدريب مهني للمرشدين" text="تدريب مهني يختلف عن المؤهل الأكاديمي وعن الترخيص المهني، ولا يغني عنهما." />
           <div className="mt-6 text-center"><StatusBadge status="preparing" /></div>

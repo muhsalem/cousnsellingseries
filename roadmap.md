@@ -1,5 +1,7 @@
 # Roadmap
 - [x] Multi-page institution site (home, services, library, academy, events, videos, about)
+- [x] Academy renamed «المنصة التعليمية» (URL stays /academy); video centre folded into it, /videos redirects to /academy#videos
+- [x] Visual identity pass: brand mark + matching favicon, readable gold for text on light, dark brand surface for heroes and footer, larger buttons
 - [x] Guidance programs per book with booking for the next cohort (saved in Cloud) — not yet tested in the browser
 - [x] Author section and name on covers
 - [x] Interest form saves for real — not yet tested in the browser

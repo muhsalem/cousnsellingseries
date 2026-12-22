@@ -14,7 +14,7 @@ export function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: 
 
 export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: ReactNode }) {
   return (
-    <section className="bg-primary text-primary-foreground">
+    <section className="surface-brand">
       <div className="rise mx-auto max-w-4xl px-5 py-16 text-center md:py-24">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-4 text-4xl leading-[1.3] font-extrabold sm:text-5xl">{title}</h1>
@@ -29,7 +29,7 @@ export function StatusBadge({ status }: { status: Status }) {
   return status === "available" ? (
     <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground">متاح الآن</span>
   ) : (
-    <span className="rounded-full border border-gold/60 px-2.5 py-0.5 text-xs font-medium text-accent-foreground">قيد الإعداد</span>
+    <span className="rounded-full border border-gold/60 bg-gold/15 px-2.5 py-0.5 text-xs font-medium text-accent-foreground">قيد الإعداد</span>
   );
 }
 
