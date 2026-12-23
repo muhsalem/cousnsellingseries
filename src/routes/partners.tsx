@@ -3,21 +3,13 @@ import { Award, Handshake } from "lucide-react";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { ORG, accreditations, partnershipKinds, type AccreditationStatus, type CredentialKind } from "@/data/site";
+import { seo } from "@/lib/seo";
 
 const TITLE = `الشراكات والاعتمادات | ${ORG.name}`;
 const DESC = `ترخيص ${ORG.fullName} واعتماداته وأنواع الشراكات المستهدفة، تُنشر عند توثيقها.`;
 
 export const Route = createFileRoute("/partners")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/partners" }),
   component: Partners,
 });
 

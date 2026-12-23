@@ -2,21 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { ORG, boundaries, services, sessionFormats } from "@/data/site";
+import { seo } from "@/lib/seo";
 
 const TITLE = `الخدمات الإرشادية | ${ORG.name}`;
 const DESC = "عشرة مجالات إرشادية: نفسي، أسري، تربوي، أكاديمي، مهني وغيرها، مع فصل واضح بين الإرشاد والعلاج النفسي والطب النفسي.";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/services" }),
   component: Services,
 });
 

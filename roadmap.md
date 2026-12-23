@@ -30,3 +30,4 @@
 - [ ] Video library and live events
 - [ ] AI assistant, dashboards, English version
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
+- [x] Launch pass: canonical/OG/Twitter tags on every page, 1200×630 share image, app icons and web manifest, sitemap, structured data on home, favicon colours matched to the tokens, hero leads with booking, one notify form on /academy, available sections first on home; see LAUNCH.md (score and owner steps) and BRAND.md

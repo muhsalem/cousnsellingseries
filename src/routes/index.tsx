@@ -8,16 +8,25 @@ import { BookCover } from "@/components/BookCover";
 import { BookDialog } from "@/components/site/BookDialog";
 import { SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
+import { seo, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { name: "description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية يمكن حجزها." },
-      { property: "og:title", content: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.` },
-      { property: "og:description", content: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية يمكن حجزها." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+    ...seo({ title: `${ORG.fullName} | افهم نفسك. تعلّم بوعي. اختر مستقبلك.`, description: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة من ثمانية كتب، ومنصة تعليمية ببرامج تطبيقية يمكن حجزها.", path: "/" }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "EducationalOrganization",
+          name: ORG.fullName,
+          alternateName: ORG.shortName,
+          url: SITE_URL,
+          logo: `${SITE_URL}/icon-512.png`,
+          description: "مركز للإرشاد النفسي والتربوي والمهني والأسري: خدمات إرشادية، مكتبة، ومنصة تعليمية.",
+          inLanguage: "ar",
+        }),
+      },
     ],
   }),
   component: Index,
@@ -46,7 +55,7 @@ function Pillars() {
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead eyebrow="أقسام المركز" title="وجهة واحدة للتعلّم والإرشاد والنمو" text="نبني المركز على مراحل؛ ما هو متاح الآن موضّح، وما هو قيد الإعداد يمكنك تسجيل اهتمامك به." />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((p) => (
+          {[...pillars].sort((a, b) => Number(a.status !== "available") - Number(b.status !== "available")).map((p) => (
             <Link key={p.to} to={p.to} className="group rounded-xl border border-border bg-card p-7 shadow-soft transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-ring">
               <StatusBadge status={p.status} />
               <h3 className="mt-4 text-xl font-bold text-primary">{p.title}</h3>
@@ -138,10 +147,10 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="gold" size="lg">
-              <Link to="/services">استكشف الخدمات الإرشادية</Link>
+              <Link to="/academy" hash="programs">احجز مقعدك في الدورة القادمة</Link>
             </Button>
             <Button asChild variant="ivoryOutline" size="lg">
-              <Link to="/academy">احجز الدورة القادمة</Link>
+              <Link to="/library">تصفّح المكتبة</Link>
             </Button>
           </div>
         </div>
@@ -220,8 +229,8 @@ function FinalCta() {
           ابدأ بالكتاب أو البرنامج الأقرب إلى احتياجك الحالي، واجعل المعرفة خطوة نحو فهم نفسك وتطوير مستقبلك.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild variant="gold" size="lg"><Link to="/library">استكشف المكتبة</Link></Button>
-          <Button asChild variant="ivoryOutline" size="lg"><Link to="/academy">احجز الدورة القادمة</Link></Button>
+          <Button asChild variant="gold" size="lg"><Link to="/academy" hash="programs">احجز الدورة القادمة</Link></Button>
+          <Button asChild variant="ivoryOutline" size="lg"><Link to="/library">استكشف المكتبة</Link></Button>
         </div>
       </div>
     </section>

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { COMPLAINT_STEPS, CONTACT_KINDS, CONTACT_RESPONSE, EMERGENCY, NO_SENSITIVE_DATA, ORG, type ContactKind } from "@/data/site";
 import { contactSchema, fieldErrors } from "@/lib/forms.schema";
 import { submitContact } from "@/lib/forms.functions";
+import { seo } from "@/lib/seo";
 
 const TITLE = `تواصل معنا وقدّم شكوى | ${ORG.name}`;
 const DESC = `راسل ${ORG.fullName} باستفسار أو شكوى أو طلب بشأن بياناتك، ونرد ${CONTACT_RESPONSE}.`;
@@ -19,16 +20,7 @@ const KIND_IDS = CONTACT_KINDS.map((k) => k.id) as readonly string[];
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { kind?: ContactKind } =>
     typeof s["kind"] === "string" && KIND_IDS.includes(s["kind"]) ? { kind: s["kind"] as ContactKind } : {},
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/contact" }),
   component: Contact,
 });
 

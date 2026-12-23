@@ -10,21 +10,13 @@ import { BookingDialog } from "@/components/site/BookingDialog";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
+import { seo } from "@/lib/seo";
 
 const TITLE = `المنصة التعليمية | ${ORG.name}`;
 const DESC = "المنصة التعليمية لمركز سوية: برنامج إرشادي تطبيقي لكل كتاب مع حجز مقعد في الدورة المباشرة القادمة، ومكتبة فيديو تعليمية قيد الإعداد.";
 
 export const Route = createFileRoute("/academy")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/academy" }),
   component: Academy,
 });
 
@@ -81,7 +73,7 @@ function Academy() {
                           <p className="flex items-center gap-2 text-sm font-bold text-primary"><PlayCircle className="h-4 w-4 text-gold" aria-hidden />مسجّل</p>
                           <div className="mt-1"><StatusBadge status={RECORDED_PROGRAMS_STATUS} /></div>
                           <Button asChild size="sm" variant="outline" className="mt-3 w-full">
-                            <Link to="/academy" hash="recorded" aria-label={`أبلغني عند توفر ${p.title} المسجّل`}>أبلغني عند توفره</Link>
+                            <Link to="/academy" hash="notify" aria-label={`أبلغني عند توفر ${p.title} المسجّل`}>أبلغني عند توفره</Link>
                           </Button>
                         </div>
                       </div>
@@ -112,12 +104,6 @@ function Academy() {
           </ul>
         </div>
       </section>
-      <InterestForm
-        id="recorded"
-        eyebrow="البرامج المسجّلة"
-        title="أبلغني عند توفر النسخة المسجّلة"
-        topics={programs.filter((p) => p.cohortStart).map((p) => ({ value: `recorded-${p.id}`, label: p.title }))}
-      />
       <section id="videos" className="section scroll-mt-20">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHead eyebrow="مكتبة الفيديو" title="تعلّم بالمشاهدة" text="مكتبة فيديو مصنّفة حسب التخصص مع بحث ومتابعة للمشاهدة ونصوص مكتوبة. لم تُنشر فيديوهات بعد." />
@@ -129,9 +115,9 @@ function Academy() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 text-center"><Button asChild variant="outline"><Link to="/academy" hash="notify">أبلغني عند نشر أول فيديو</Link></Button></div>
         </div>
       </section>
-      <InterestForm id="videos-interest" eyebrow="مكتبة الفيديو" title="أبلغني عند نشر أول فيديو" topic="videos" />
       <section id="practitioners-programs" className="section scroll-mt-20 bg-card">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHead eyebrow="برامج تأهيل الممارسين" title="تدريب مهني للمرشدين" text="تدريب مهني يختلف عن المؤهل الأكاديمي وعن الترخيص المهني، ولا يغني عنهما." />
@@ -141,9 +127,19 @@ function Academy() {
               <li key={x} className="rounded-full bg-secondary px-4 py-1.5 text-sm text-secondary-foreground">{x}</li>
             ))}
           </ul>
+          <div className="mt-8 text-center"><Button asChild variant="outline"><Link to="/academy" hash="notify">أبلغني عند فتح برامج الممارسين</Link></Button></div>
         </div>
       </section>
-      <InterestForm id="practitioners" title="أبلغني عند فتح برامج الممارسين" topic="practitioner-programs" />
+      <InterestForm
+        id="notify"
+        eyebrow="قيد الإعداد"
+        title="أبلغني عند التوفر"
+        topics={[
+          ...programs.filter((p) => p.cohortStart).map((p) => ({ value: `recorded-${p.id}`, label: `النسخة المسجّلة: ${p.title}` })),
+          { value: "videos", label: "مكتبة الفيديو" },
+          { value: "practitioner-programs", label: "برامج تأهيل الممارسين" },
+        ]}
+      />
       <BookingDialog program={booking} onClose={() => setBooking(null)} />
     </>
   );
