@@ -2,21 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { ORG, eventKinds } from "@/data/site";
+import { seo } from "@/lib/seo";
 
 const TITLE = `الفعاليات المباشرة | ${ORG.name}`;
 const DESC = "محاضرات وندوات وورش عمل مباشرة مع تسجيل مسبق، قيد الإعداد.";
 
 export const Route = createFileRoute("/events")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/events" }),
   component: Events,
 });
 

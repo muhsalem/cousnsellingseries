@@ -11,6 +11,7 @@ import { programs } from "@/data/programs";
 import { NO_SENSITIVE_DATA, ORG } from "@/data/site";
 import { feedbackSchema, fieldErrors } from "@/lib/forms.schema";
 import { submitFeedback } from "@/lib/forms.functions";
+import { seo } from "@/lib/seo";
 
 const TITLE = `تقييم البرنامج | ${ORG.name}`;
 const DESC = "استبيان قصير مجهول الهوية بعد انتهاء البرنامج الإرشادي، لقياس أثره وتحسينه.";
@@ -20,13 +21,7 @@ const surveyed = programs.filter((p) => p.cohortStart);
 export const Route = createFileRoute("/feedback")({
   validateSearch: (s: Record<string, unknown>): { program?: string } =>
     typeof s["program"] === "string" && surveyed.some((p) => p.id === s["program"]) ? { program: s["program"] } : {},
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/feedback", noindex: true }),
   component: Feedback,
 });
 

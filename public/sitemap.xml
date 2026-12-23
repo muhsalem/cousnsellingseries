@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages only; /feedback is noindex. Update with SITE_URL in src/lib/seo.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cousnsellingseries.lovable.app/</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/services</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/library</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/academy</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/events</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/partners</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/about</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/contact</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/privacy</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/terms</loc></url>
+</urlset>

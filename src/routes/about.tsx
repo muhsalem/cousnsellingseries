@@ -1,21 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { centers, EMERGENCY, ORG, phases, principles } from "@/data/site";
+import { seo } from "@/lib/seo";
 
 const TITLE = `عن المركز | ${ORG.name}`;
 const DESC = `رؤية ${ORG.fullName} ووحداته التسع، والمؤلف ${ORG.author}، والميثاق الأخلاقي.`;
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/about" }),
   component: About,
 });
 

@@ -11,18 +11,10 @@ import { InterestForm } from "@/components/site/InterestForm";
 import { PageHero, SectionHead, StatusBadge } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/library")({
-  head: () => ({
-    meta: [
-      { title: `المكتبة الرقمية | ${ORG.name}` },
-      { name: "description", content: "سلسلة الإرشاد في ثمانية كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني والنمو الإنساني عبر مراحل العمر." },
-      { property: "og:title", content: `المكتبة الرقمية | ${ORG.name}` },
-      { property: "og:description", content: "سلسلة الإرشاد في ثمانية كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني والنمو الإنساني عبر مراحل العمر." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: `المكتبة الرقمية | ${ORG.name}`, description: "سلسلة الإرشاد في ثمانية كتب: اكتشاف الذات، علم التعلّم، اختيار التخصص، اختيار المهنة، والإرشاد الزواجي والوالدي والوجداني والنمو الإنساني عبر مراحل العمر.", path: "/library" }),
   component: Library,
 });
 

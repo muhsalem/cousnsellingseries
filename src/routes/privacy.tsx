@@ -2,21 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Section";
 import { COLLECTED, PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from "@/data/privacy";
 import { formatDateAr, ORG } from "@/data/site";
+import { seo } from "@/lib/seo";
 
 const TITLE = `سياسة الخصوصية | ${ORG.name}`;
 const DESC = `ما البيانات التي يجمعها ${ORG.fullName}، ولماذا، وكم يحفظها، وكيف تطلب الاطلاع عليها أو حذفها.`;
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESC },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESC, path: "/privacy" }),
   component: Privacy,
 });
 
