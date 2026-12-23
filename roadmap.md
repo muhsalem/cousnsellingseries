@@ -32,3 +32,4 @@
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
 - [x] Launch pass: canonical/OG/Twitter tags on every page, 1200×630 share image, app icons and web manifest, sitemap, structured data on home, favicon colours matched to the tokens, hero leads with booking, one notify form on /academy, available sections first on home; see LAUNCH.md (score and owner steps) and BRAND.md
 - [x] Simplified brand mark for sizes under 24px (no ring, thicker strokes): favicon.svg, favicon.ico (16/32/48), favicon-32.png; BrandMark variant="small"
+- [x] Faint forest edge on ivory book covers (learning, parenting) so they stand out on ivory pages and white cards
