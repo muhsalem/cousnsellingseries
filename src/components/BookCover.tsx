@@ -139,6 +139,8 @@ export function BookCover({ book, className }: { book: Book; className?: string 
       <text x="150" y="402" textAnchor="middle" direction="rtl" fill={t.fg} fontFamily="Cairo" fontSize="13" fontWeight="700" opacity="0.9">
         محمد سعيد سالم
       </text>
+      {/* Ivory covers sit on ivory pages and white cards; a faint forest edge keeps their outline visible. */}
+      {t.bg === "var(--ivory)" && <rect x="0.75" y="0.75" width="298.5" height="438.5" fill="none" stroke="var(--forest)" strokeOpacity="0.22" strokeWidth="1.5" />}
     </svg>
   );
 }
