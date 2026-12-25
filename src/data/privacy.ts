@@ -1,13 +1,18 @@
 import { CONTACT_RESPONSE, ORG } from "@/data/site";
 
 /** ISO date of the last change to the policy text below; shown on the page. Update it with every change. */
-export const PRIVACY_UPDATED = "2026-12-20";
+export const PRIVACY_UPDATED = "2026-12-25";
 
 /** How long form data is kept after the last contact with its owner. */
 export const RETENTION = "سنة واحدة";
 
 /** What each form collects and why. Keep in step with src/lib/forms.schema.ts and the migrations. */
 export const COLLECTED = [
+  {
+    form: "الحساب وتقدّم التعلّم",
+    data: "البريد الإلكتروني وكلمة المرور للحساب، دون اسم أو بيانات شخصية إضافية؛ ومعرّف المادة ونسبة الإكمال وموضع الفيديو وحالة الإكمال عند استخدام المنصة.",
+    purpose: "إنشاء حسابك وتسجيل دخولك، وحفظ تقدمك لتتمكن من متابعة التعلّم من حيث توقفت.",
+  },
   {
     form: "تسجيل الاهتمام",
     data: "البريد الإلكتروني، وصفتك (طالب، ولي أمر…)، والموضوع الذي يهمك، واسمك إن كتبته.",
@@ -57,6 +62,7 @@ export const PRIVACY_SECTIONS: { id: string; title: string; paragraphs: string[]
     title: "مدة الحفظ",
     paragraphs: [
       `نحتفظ ببيانات النماذج ${RETENTION} من آخر تواصل بيننا، ثم نحذفها. أما بيانات الطلبات المدفوعة فنحتفظ بها المدة التي يفرضها القانون للسجلات المالية.`,
+      "نحتفظ ببيانات الحساب وتقدّم التعلّم ما دام الحساب قائمًا. يمكنك طلب حذف الحساب والتقدّم من صفحة التواصل.",
       "إجابات استبيان التقييم مجهولة الهوية، فنحتفظ بها لتحليل نتائج البرامج عبر الدورات.",
     ],
   },
@@ -72,7 +78,7 @@ export const PRIVACY_SECTIONS: { id: string; title: string; paragraphs: string[]
     id: "minors",
     title: "من هم دون الثامنة عشرة",
     paragraphs: [
-      "نماذج الموقع لمن أعمارهم ١٨ سنة فأكثر. إن علمنا أن قاصرًا أرسل بياناته، حذفناها. ويمكن لولي الأمر أن يطلب ذلك من صفحة التواصل.",
+      "الحسابات ونماذج الموقع لمن أعمارهم ١٨ سنة فأكثر. إن علمنا أن قاصرًا أرسل بياناته، حذفناها. ويمكن لولي الأمر أن يطلب ذلك من صفحة التواصل.",
     ],
   },
   {

@@ -1,10 +1,25 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { LogOut, Menu, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { nav, ORG } from "@/data/site";
 import { BrandMark } from "./BrandMark";
+import { useAuth } from "@/hooks/use-auth";
+
+function AccountControls() {
+  const { user, loading, signOut } = useAuth();
+  if (loading) return null;
+  if (!user) {
+    return <Button asChild variant="ghost" size="sm"><Link to="/auth"><UserRound aria-hidden />دخول</Link></Button>;
+  }
+  return (
+    <div className="flex items-center gap-1">
+      <Button asChild variant="ghost" size="sm"><Link to="/progress"><UserRound aria-hidden />تقدّمي</Link></Button>
+      <Button variant="ghost" size="icon" aria-label="تسجيل الخروج" onClick={() => { void signOut(); }}><LogOut aria-hidden /></Button>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const [menu, setMenu] = useState(false);
@@ -29,6 +44,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <AccountControls />
           <Button asChild className="hidden sm:inline-flex">
             <Link to="/academy">احجز الدورة القادمة</Link>
           </Button>

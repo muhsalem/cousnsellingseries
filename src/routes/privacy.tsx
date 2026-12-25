@@ -33,7 +33,7 @@ function Privacy() {
           </nav>
 
           <h2 id="collected" className="mt-12 scroll-mt-24 font-display text-2xl font-bold text-primary">ما نجمعه ولماذا</h2>
-          <p className="mt-3 leading-8 text-muted-foreground">لا نجمع إلا ما تكتبه بنفسك في نماذج الموقع، ولكل نموذج غرض واحد لا نستخدم بياناته في غيره.</p>
+          <p className="mt-3 leading-8 text-muted-foreground">لا نجمع إلا ما يلزم لإنشاء حسابك، أو ما تكتبه بنفسك في نماذج الموقع، أو تقدّمك في المحتوى التعليمي؛ ولكل بيان غرضه الموضح أدناه.</p>
           <div className="mt-6 overflow-x-auto rounded-xl border border-border">
             <table className="w-full min-w-[34rem] text-right text-sm">
               <caption className="sr-only">البيانات التي يجمعها كل نموذج والغرض منها</caption>

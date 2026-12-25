@@ -25,7 +25,9 @@
 - [ ] Apply migration 0003_create_contact_messages, and check new messages regularly (no email notification yet)
 - [x] Privacy policy at /privacy (what each form collects and why, hosting, one-year retention, rights and how to use them, minors, changes), linked from every consent checkbox and the footer
 - [ ] Run the one-year retention clean-up regularly (SQL in the privacy PR); update the policy whenever a form or provider changes
-- [ ] Member accounts and membership levels
+- [x] Email-only accounts and a protected «تقدّمي» page prepared for future learning content
+- [ ] Membership levels
+- [ ] Apply the learning-progress migration and enable email sign-in once the hosted database is resumed
 - [ ] Counseling session booking and payments
 - [ ] Video library and live events
 - [ ] AI assistant, dashboards, English version
