@@ -37,7 +37,9 @@
 - [x] English overview at /en (who we are, the eight books, programme dates and group rules, author, contact) with its own left-to-right header and footer, html lang/dir switched, hreflang pairs with the Arabic home; detailed pages, forms and policies stay Arabic
 - [x] Gold button text darkened to --forest-deep (4.3:1 → about 4.9:1)
 - [ ] English review of /en by a counselling professional; translate more pages if needed
-- [ ] AI assistant
+- [x] AI assistant at /assistant for books, programmes and booking only (Claude Opus 5.6, low effort, cached system prompt built from the site data, server-side refusal fallback; no conversation stored; crisis words show the emergency notice; privacy policy names Anthropic)
+- [ ] Add ANTHROPIC_API_KEY in Lovable secrets and a monthly spend limit in the Anthropic console; then test real answers, an off-topic question and a distress message
+- [ ] Per-visitor rate limit for the assistant (needs the database or a KV store)
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
 - [x] Launch pass: canonical/OG/Twitter tags on every page, 1200×630 share image, app icons and web manifest, sitemap, structured data on home, favicon colours matched to the tokens, hero leads with booking, one notify form on /academy, available sections first on home; see LAUNCH.md (score and owner steps) and BRAND.md
 - [x] Simplified brand mark for sizes under 24px (no ring, thicker strokes): favicon.svg, favicon.ico (16/32/48), favicon-32.png; BrandMark variant="small"

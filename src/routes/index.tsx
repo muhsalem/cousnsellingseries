@@ -115,6 +115,10 @@ function Cohorts() {
         </div>
         <div className="mt-10 text-center">
           <Button asChild variant="outline"><Link to="/academy">كل البرامج الثمانية</Link></Button>
+          <p className="mt-4 text-sm text-muted-foreground">
+            لا تعرف أي برنامج يناسبك؟{" "}
+            <Link to="/assistant" className="font-semibold text-gold-deep underline underline-offset-4">اسأل المساعد الآلي</Link>
+          </p>
         </div>
       </div>
     </section>
