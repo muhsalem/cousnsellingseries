@@ -24,10 +24,12 @@
 - [x] Contact and complaints page at /contact: on-site form only (inquiry, complaint, data request, accessibility problem, suggestion), first reply within three working days, published complaint steps
 - [ ] Apply migration 0003_create_contact_messages, and check new messages regularly (no email notification yet)
 - [x] Privacy policy at /privacy (what each form collects and why, hosting, one-year retention, rights and how to use them, minors, changes), linked from every consent checkbox and the footer
-- [ ] Run the one-year retention clean-up regularly (SQL in the privacy PR); update the policy whenever a form or provider changes
+- [x] One-year retention clean-up as a database function (migration 0005) behind POST /api/cron/retention, protected by the cron secret; tested on a local Postgres
+- [ ] Apply migration 0005 and schedule a daily POST to /api/cron/retention in Lovable; update the privacy policy whenever a form or provider changes
 - [x] Email-only accounts and a protected «تقدّمي» page prepared for future learning content
 - [ ] Membership levels
-- [ ] Apply the learning-progress migration and enable email sign-in once the hosted database is resumed
+- [x] Learning-progress table with row-level security, each member limited to their own rows, deleted with the account (migration 0004); tested on a local Postgres
+- [ ] Apply migration 0004 and enable email sign-in once the hosted database is resumed
 - [ ] Counseling session booking and payments
 - [ ] Video library and live events
 - [ ] AI assistant, dashboards, English version

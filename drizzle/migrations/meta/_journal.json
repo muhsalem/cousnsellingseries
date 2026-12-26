@@ -29,6 +29,20 @@
       "when": 1797800000000,
       "tag": "0003_create_contact_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798200000000,
+      "tag": "0004_create_learning_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798200100000,
+      "tag": "0005_create_retention_purge",
+      "breakpoints": true
     }
   ]
 }
