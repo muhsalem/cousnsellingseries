@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { learningContent, learningContentById } from "@/data/learning";
 import { progressInputSchema, toProgressRow, type ProgressEntry } from "./progress";
@@ -15,18 +14,12 @@ type ProgressRow = {
 
 export type SaveProgressResult = { ok: true } | { ok: false; reason: "unavailable" | "failed" };
 
-// The generated Database type is refreshed with the progress migration. Until
-// then, keep the table access behind this narrow, server-only client view.
-function progressClient(client: unknown): SupabaseClient {
-  return client as SupabaseClient;
-}
-
 export const getMyProgress = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ProgressEntry[]> => {
     // No published content means no progress to read or display yet.
     if (learningContent.length === 0) return [];
-    const { data, error } = await progressClient(context.supabase)
+    const { data, error } = await context.supabase
       .from("learning_progress")
       .select("content_id, content_type, progress_percent, position_seconds, completed_at, updated_at")
       .order("updated_at", { ascending: false });
@@ -53,7 +46,7 @@ export const saveMyProgress = createServerFn({ method: "POST" })
   .handler(async ({ context, data }): Promise<SaveProgressResult> => {
     // Progress can only be recorded for real published catalogue items.
     if (!learningContentById(data.contentId, data.contentType)) return { ok: false, reason: "unavailable" };
-    const { error } = await progressClient(context.supabase)
+    const { error } = await context.supabase
       .from("learning_progress")
       .upsert({ user_id: context.userId, ...toProgressRow(data) }, { onConflict: "user_id,content_type,content_id" });
     if (error) {

@@ -27,6 +27,7 @@ import { Route as VideosRouteImport } from './routes/videos'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as LifespanIndexRouteImport } from './routes/lifespan.index'
 import { Route as LifespanStageIdRouteImport } from './routes/lifespan.$stageId'
+import { Route as ApiCronRetentionRouteImport } from './routes/api/cron/retention'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -117,6 +118,11 @@ const LifespanStageIdRoute = LifespanStageIdRouteImport.update({
   path: '/lifespan/$stageId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronRetentionRoute = ApiCronRetentionRouteImport.update({
+  id: '/api/cron/retention',
+  path: '/api/cron/retention',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
+  '/api/cron/retention': typeof ApiCronRetentionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -155,6 +162,7 @@ export interface FileRoutesByTo {
   '/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan': typeof LifespanIndexRoute
+  '/api/cron/retention': typeof ApiCronRetentionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
+  '/api/cron/retention': typeof ApiCronRetentionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/lifespan/$stageId'
     | '/lifespan/'
+    | '/api/cron/retention'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/lifespan/$stageId'
     | '/lifespan'
+    | '/api/cron/retention'
   id:
     | '__root__'
     | '/'
@@ -236,6 +247,7 @@ export interface FileRouteTypes {
     | '/_authenticated/progress'
     | '/lifespan/$stageId'
     | '/lifespan/'
+    | '/api/cron/retention'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -256,6 +268,7 @@ export interface RootRouteChildren {
   VideosRoute: typeof VideosRoute
   LifespanStageIdRoute: typeof LifespanStageIdRoute
   LifespanIndexRoute: typeof LifespanIndexRoute
+  ApiCronRetentionRoute: typeof ApiCronRetentionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -386,6 +399,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LifespanStageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cron/retention': {
+      id: '/api/cron/retention'
+      path: '/api/cron/retention'
+      fullPath: '/api/cron/retention'
+      preLoaderRoute: typeof ApiCronRetentionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -418,6 +438,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   LifespanStageIdRoute: LifespanStageIdRoute,
   LifespanIndexRoute: LifespanIndexRoute,
+  ApiCronRetentionRoute: ApiCronRetentionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
