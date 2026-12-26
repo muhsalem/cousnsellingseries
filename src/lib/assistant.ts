@@ -8,6 +8,18 @@ import { BOOK_FORMATS, PAYMENT_NOTE, UNPUBLISHED_BOOKS, bookPrices, formatPrice 
 export const ASSISTANT_MODEL = "claude-opus-5-6";
 export const MAX_TURNS = 12;
 export const MAX_MESSAGE_CHARS = 800;
+/** Questions one visitor may ask per hour, and the whole site per day (a cost ceiling). */
+export const VISITOR_HOURLY_LIMIT = 15;
+export const SITE_DAILY_LIMIT = 300;
+
+/**
+ * One-way hash of the visitor's address for counting questions. The server-only pepper and
+ * the date make it useless outside this site and change it every day.
+ */
+export async function visitorKey(ip: string, pepper: string, day = new Date().toISOString().slice(0, 10)): Promise<string> {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${pepper}|${day}|${ip}`));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
 
 /** Site pages the assistant may point to; the chat shows each path as a link with this name. */
 export const ASSISTANT_LINKS = {

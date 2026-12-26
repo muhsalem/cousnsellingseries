@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { books } from "@/data/books";
 import { EMERGENCY } from "@/data/site";
-import { MAX_MESSAGE_CHARS, buildKnowledge, buildSystemPrompt, chatSchema, mentionsCrisis, splitLinks } from "@/lib/assistant";
+import { MAX_MESSAGE_CHARS, buildKnowledge, buildSystemPrompt, chatSchema, mentionsCrisis, splitLinks, visitorKey } from "@/lib/assistant";
 
 const ok = (messages: { role: "user" | "assistant"; content: string }[]) => chatSchema.safeParse({ messages }).success;
 
@@ -53,5 +53,17 @@ describe("links in answers", () => {
   });
   it("does not link a longer path that starts the same", () => {
     expect(splitLinks("/libraryx").some((p) => p.href)).toBe(false);
+  });
+});
+
+describe("visitor key", () => {
+  it("is stable within a day, changes daily, and hides the address", async () => {
+    const a = await visitorKey("203.0.113.7", "pepper", "2026-12-27");
+    expect(a).toMatch(/^[0-9a-f]{40}$/);
+    expect(a).not.toContain("203");
+    expect(await visitorKey("203.0.113.7", "pepper", "2026-12-27")).toBe(a);
+    expect(await visitorKey("203.0.113.7", "pepper", "2026-12-28")).not.toBe(a);
+    expect(await visitorKey("203.0.113.8", "pepper", "2026-12-27")).not.toBe(a);
+    expect(await visitorKey("203.0.113.7", "other", "2026-12-27")).not.toBe(a);
   });
 });

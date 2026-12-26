@@ -39,7 +39,8 @@
 - [ ] English review of /en by a counselling professional; translate more pages if needed
 - [x] AI assistant at /assistant for books, programmes and booking only (Claude Opus 5.6, low effort, cached system prompt built from the site data, server-side refusal fallback; no conversation stored; crisis words show the emergency notice; privacy policy names Anthropic)
 - [ ] Add ANTHROPIC_API_KEY in Lovable secrets and a monthly spend limit in the Anthropic console; then test real answers, an off-topic question and a distress message
-- [ ] Per-visitor rate limit for the assistant (needs the database or a KV store)
+- [x] Assistant question limits: 15 per visitor per hour, 300 per site per day (migration 0007, hashed IP, counters purged after two days); the assistant stays closed if the limits cannot be checked
+- [ ] Apply migration 0007 (the assistant answers nothing until it is applied)
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
 - [x] Launch pass: canonical/OG/Twitter tags on every page, 1200×630 share image, app icons and web manifest, sitemap, structured data on home, favicon colours matched to the tokens, hero leads with booking, one notify form on /academy, available sections first on home; see LAUNCH.md (score and owner steps) and BRAND.md
 - [x] Simplified brand mark for sizes under 24px (no ring, thicker strokes): favicon.svg, favicon.ico (16/32/48), favicon-32.png; BrandMark variant="small"

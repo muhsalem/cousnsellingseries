@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      assistant_quota: {
+        Row: {
+          bucket: string
+          used: number
+          window_start: string
+        }
+        Insert: {
+          bucket: string
+          used?: number
+          window_start: string
+        }
+        Update: {
+          bucket?: string
+          used?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       admin_users: {
         Row: {
           created_at: string
@@ -267,6 +285,10 @@ export type Database = {
       purge_expired_form_data: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      take_assistant_quota: {
+        Args: { p_global_limit: number; p_visitor: string; p_visitor_limit: number }
+        Returns: string
       }
     }
     Enums: {
