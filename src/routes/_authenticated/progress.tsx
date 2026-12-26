@@ -1,11 +1,12 @@
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { BookOpenCheck, CheckCircle2, PlayCircle } from "lucide-react";
 import { PageHero } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { learningContent, learningContentById } from "@/data/learning";
 import { ORG } from "@/data/site";
 import { useAuth } from "@/hooks/use-auth";
+import { adminAccessQueryOptions } from "@/lib/admin.queries";
 import { progressQueryOptions } from "@/lib/progress.queries";
 import { seo } from "@/lib/seo";
 
@@ -40,6 +41,7 @@ function ProgressNotFound() {
 function ProgressPage() {
   const { data: entries } = useSuspenseQuery(progressQueryOptions());
   const { user } = useAuth();
+  const { data: access } = useQuery(adminAccessQueryOptions());
   const completed = entries.filter((entry) => entry.completed).length;
   const inProgress = entries.filter((entry) => !entry.completed && entry.progressPercent > 0).length;
 
@@ -53,6 +55,7 @@ function ProgressPage() {
       <section className="section">
         <div className="mx-auto max-w-5xl px-5">
           {user?.email && <p className="mb-6 text-sm text-muted-foreground" dir="rtl">الحساب: <span dir="ltr">{user.email}</span></p>}
+          {access?.admin && <Button asChild variant="outline" className="mb-6"><Link to="/admin">لوحة الإدارة</Link></Button>}
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-border bg-card p-5"><p className="text-sm text-muted-foreground">مواد مكتملة</p><p className="mt-2 font-display text-3xl font-bold text-primary">{completed.toLocaleString("ar-EG")}</p></div>
             <div className="rounded-xl border border-border bg-card p-5"><p className="text-sm text-muted-foreground">قيد المتابعة</p><p className="mt-2 font-display text-3xl font-bold text-primary">{inProgress.toLocaleString("ar-EG")}</p></div>

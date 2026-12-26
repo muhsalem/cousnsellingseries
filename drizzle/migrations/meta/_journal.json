@@ -43,6 +43,13 @@
       "when": 1798200100000,
       "tag": "0005_create_retention_purge",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798300000000,
+      "tag": "0006_create_admin_users",
+      "breakpoints": true
     }
   ]
 }
