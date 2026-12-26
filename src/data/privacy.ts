@@ -1,7 +1,7 @@
 import { CONTACT_RESPONSE, ORG } from "@/data/site";
 
 /** ISO date of the last change to the policy text below; shown on the page. Update it with every change. */
-export const PRIVACY_UPDATED = "2026-12-26";
+export const PRIVACY_UPDATED = "2026-12-27";
 
 /** How long form data is kept after the last contact with its owner. */
 export const RETENTION = "سنة واحدة";
@@ -35,7 +35,7 @@ export const COLLECTED = [
   },
   {
     form: "المساعد الآلي",
-    data: "نص أسئلتك وإجابات المساعد في المحادثة الجارية. لا نحفظ المحادثة، وتختفي عند إغلاق الصفحة.",
+    data: "نص أسئلتك وإجابات المساعد في المحادثة الجارية، ولا نحفظه. ولحساب حد الأسئلة نحفظ رمزًا مشتقًا من عنوان IP بطريقة لا تتيح استرجاع العنوان، ويتغير كل يوم، ونحذفه بعد يومين.",
     purpose: "الإجابة عن أسئلتك عن الكتب والبرامج والحجز. يُرسل النص إلى Anthropic لتوليد الإجابة.",
   },
   {
