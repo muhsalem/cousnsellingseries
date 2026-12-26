@@ -24,6 +24,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VideosRouteImport } from './routes/videos'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as LifespanIndexRouteImport } from './routes/lifespan.index'
 import { Route as LifespanStageIdRouteImport } from './routes/lifespan.$stageId'
@@ -103,6 +104,11 @@ const VideosRoute = VideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan': typeof LifespanIndexRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/videos': typeof VideosRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/lifespan/$stageId': typeof LifespanStageIdRoute
   '/lifespan/': typeof LifespanIndexRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/videos'
+    | '/admin'
     | '/progress'
     | '/lifespan/$stageId'
     | '/lifespan/'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/videos'
+    | '/admin'
     | '/progress'
     | '/lifespan/$stageId'
     | '/lifespan'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/videos'
+    | '/_authenticated/admin'
     | '/_authenticated/progress'
     | '/lifespan/$stageId'
     | '/lifespan/'
@@ -378,6 +390,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/progress': {
       id: '/_authenticated/progress'
       path: '/progress'
@@ -410,10 +429,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
 }
 
