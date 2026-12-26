@@ -12,7 +12,8 @@
 - [ ] Lifespan program schedule and format — waiting on the owner; show as preparing without booking
 - [ ] Session requests table with guardian consent for minors (blocked: hosted database paused, Cloud credits needed)
 - [ ] Scientific review and references for the lifespan book — waiting on the author
-- [ ] Browser check of all pages and of both forms (database was unreachable during the build)
+- [x] Browser check of all 20 routes (2026-12-27): no console errors, one h1 each, axe 0 violations, no overflow at 360px; form validation, booking dialog (Escape closes), and the failure message when saving is impossible all work
+- [ ] Submit each form against the real database once it is resumed
 - [x] Book order requests (digital PDF and printed, shipping inside Egypt) with manual payment by email; no prices set, so ordering stays closed
 - [x] Each scheduled program offers live online booking and a recorded option shown as preparing, with its own interest form
 - [ ] Apply migration 0001_create_book_orders to the hosted database before opening orders
