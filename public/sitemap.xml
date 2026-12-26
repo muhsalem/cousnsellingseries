@@ -2,6 +2,7 @@
 <!-- Public pages only; /feedback is noindex. Update with SITE_URL in src/lib/seo.ts. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cousnsellingseries.lovable.app/</loc></url>
+  <url><loc>https://cousnsellingseries.lovable.app/en</loc></url>
   <url><loc>https://cousnsellingseries.lovable.app/services</loc></url>
   <url><loc>https://cousnsellingseries.lovable.app/library</loc></url>
   <url><loc>https://cousnsellingseries.lovable.app/academy</loc></url>
