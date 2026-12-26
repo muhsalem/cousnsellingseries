@@ -34,7 +34,10 @@
 - [ ] Video library and live events
 - [x] Admin dashboard at /admin for accounts listed in admin_users (migration 0006): contact messages with status, book orders with status, program bookings, interest sign-ups, anonymous survey results per program; every call checked on the server
 - [ ] Apply migration 0006 and add the owner's account to admin_users (SQL in the migration)
-- [ ] AI assistant, English version
+- [x] English overview at /en (who we are, the eight books, programme dates and group rules, author, contact) with its own left-to-right header and footer, html lang/dir switched, hreflang pairs with the Arabic home; detailed pages, forms and policies stay Arabic
+- [x] Gold button text darkened to --forest-deep (4.3:1 → about 4.9:1)
+- [ ] English review of /en by a counselling professional; translate more pages if needed
+- [ ] AI assistant
 - [ ] Real table of contents / sample chapter per book — waiting on the author's text
 - [x] Launch pass: canonical/OG/Twitter tags on every page, 1200×630 share image, app icons and web manifest, sitemap, structured data on home, favicon colours matched to the tokens, hero leads with booking, one notify form on /academy, available sections first on home; see LAUNCH.md (score and owner steps) and BRAND.md
 - [x] Simplified brand mark for sizes under 24px (no ring, thicker strokes): favicon.svg, favicon.ico (16/32/48), favicon-32.png; BrandMark variant="small"

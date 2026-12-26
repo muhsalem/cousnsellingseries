@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AcademyRouteImport } from './routes/academy'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnRouteImport } from './routes/en'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as LibraryRouteImport } from './routes/library'
@@ -57,6 +58,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/academy': typeof AcademyRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRoute
   '/events': typeof EventsRoute
   '/feedback': typeof FeedbackRoute
   '/library': typeof LibraryRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/academy': typeof AcademyRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRoute
   '/events': typeof EventsRoute
   '/feedback': typeof FeedbackRoute
   '/library': typeof LibraryRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/academy': typeof AcademyRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRoute
   '/events': typeof EventsRoute
   '/feedback': typeof FeedbackRoute
   '/library': typeof LibraryRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/academy'
     | '/auth'
     | '/contact'
+    | '/en'
     | '/events'
     | '/feedback'
     | '/library'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/academy'
     | '/auth'
     | '/contact'
+    | '/en'
     | '/events'
     | '/feedback'
     | '/library'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/academy'
     | '/auth'
     | '/contact'
+    | '/en'
     | '/events'
     | '/feedback'
     | '/library'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   AcademyRoute: typeof AcademyRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  EnRoute: typeof EnRoute
   EventsRoute: typeof EventsRoute
   FeedbackRoute: typeof FeedbackRoute
   LibraryRoute: typeof LibraryRoute
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -448,6 +468,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyRoute: AcademyRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  EnRoute: EnRoute,
   EventsRoute: EventsRoute,
   FeedbackRoute: FeedbackRoute,
   LibraryRoute: LibraryRoute,

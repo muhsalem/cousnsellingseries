@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import { ORG } from "@/data/site";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { EnFooter, EnHeader } from "../components/site/EnChrome";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/use-auth";
@@ -105,9 +107,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/** English pages live under /en; everything else is Arabic. */
+function useIsEnglish() {
+  return useRouterState({ select: (s) => s.location.pathname === "/en" || s.location.pathname.startsWith("/en/") });
+}
+
 function RootShell({ children }: { children: ReactNode }) {
+  const en = useIsEnglish();
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={en ? "en" : "ar"} dir={en ? "ltr" : "rtl"}>
       <head>
         <HeadContent />
       </head>
@@ -121,17 +129,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const en = useIsEnglish();
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <div dir="rtl" className="flex min-h-screen flex-col bg-background text-foreground">
-          <SiteHeader />
+        <div dir={en ? "ltr" : "rtl"} className="flex min-h-screen flex-col bg-background text-foreground">
+          {en ? <EnHeader /> : <SiteHeader />}
           <main className="flex-1">
             <Outlet />
           </main>
-          <SiteFooter />
+          {en ? <EnFooter /> : <SiteFooter />}
         </div>
       </AuthProvider>
     </QueryClientProvider>
