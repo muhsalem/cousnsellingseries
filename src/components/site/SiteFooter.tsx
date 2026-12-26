@@ -25,6 +25,7 @@ export function SiteFooter() {
             ))}
             <Link to="/partners" hash="accreditations" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">الاعتمادات</Link>
             <Link to="/about" hash="ethics" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">الميثاق الأخلاقي</Link>
+            <Link to="/assistant" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">المساعد الآلي</Link>
             <Link to="/privacy" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">سياسة الخصوصية</Link>
             <Link to="/terms" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">شروط الاستخدام</Link>
             <Link to="/en" lang="en" hrefLang="en" className="text-ivory/80 underline-offset-4 hover:text-gold hover:underline">English</Link>
